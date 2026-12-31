@@ -189,21 +189,21 @@ export default function CommandPalette({
               setActive(0);
             }}
             placeholder="搜索工具、文章或期号…"
-            className="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#586174]"
+            className="h-12 flex-1 bg-transparent text-[16px] outline-none placeholder:text-[#586174]"
           />
           {q && (
             <button onClick={() => setQ("")} className="rounded p-0.5 text-[var(--muted-foreground)] hover:text-[var(--ds-ink)]" aria-label="清空">
               <X className="size-4" />
             </button>
           )}
-          <button onClick={onClose} className="rounded border px-1.5 py-1 text-[11px] text-[#586174] hover:text-[var(--ds-ink)]">
+          <button onClick={onClose} className="rounded border px-1.5 py-1 text-[14px] text-[#586174] hover:text-[var(--ds-ink)]">
             esc
           </button>
         </div>
 
         <div ref={listRef} className="max-h-[min(58vh,460px)] overflow-y-auto p-2">
           {!q.trim() && (
-            <div className="px-2.5 py-6 text-center text-[13px] text-[var(--muted-foreground)]">
+            <div className="px-2.5 py-6 text-center text-[14px] text-[var(--muted-foreground)]">
               支持搜<strong className="font-medium text-[var(--ds-ink)]">工具名</strong>、
               <strong className="font-medium text-[var(--ds-ink)]">用途</strong>（比如「抠图」「渐变」）、
               <strong className="font-medium text-[var(--ds-ink)]">文章标题</strong>和期号。
@@ -222,16 +222,16 @@ export default function CommandPalette({
                       <span className="block truncate text-[14px] font-medium">
                         <Mark text={tool.name} q={q.trim()} />
                       </span>
-                      <span className="mt-1 block truncate text-[12px] text-[var(--muted-foreground)]">
+                      <span className="mt-1 block truncate text-[14px] text-[var(--muted-foreground)]">
                         <Mark text={tool.use ?? ""} q={q.trim()} />
                       </span>
                     </span>
                     <span className="mt-1 flex w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">
-                      <span className="rounded-md bg-[var(--muted)] px-1.5 py-1 text-[11px] text-[#69717f]">{tool.cat}</span>
-                      <span className={cn("rounded-md px-1.5 py-1 text-[11px]", isDex(tool.src) ? "bg-[#eef2ff] text-[#3c52c9]" : "bg-[#f4f5f7] text-[#7b8290]")}>
+                      <span className="rounded-md bg-[var(--muted)] px-1.5 py-1 text-[14px] text-[#69717f]">{tool.cat}</span>
+                      <span className={cn("rounded-md px-1.5 py-1 text-[14px]", isDex(tool.src) ? "bg-[#eef2ff] text-[#3c52c9]" : "bg-[#f4f5f7] text-[#7b8290]")}>
                         {issueLabel(tool.src)}
                       </span>
-                      {!tool.url && <span className="rounded-md border border-dashed px-1.5 py-1 text-[11px] text-[#9aa1ad]">无链接</span>}
+                      {!tool.url && <span className="rounded-md border border-dashed px-1.5 py-1 text-[14px] text-[#9aa1ad]">无链接</span>}
                     </span>
                   </button>
                 );
@@ -242,7 +242,7 @@ export default function CommandPalette({
                   data-idx={next()}
                   onMouseMove={() => setActive(idx)}
                   onClick={() => run({ kind: "all-tools", n: res.tools.length })}
-                  className={cn(rowCls(idx), "text-[13px] text-[var(--ds-blue)]")}
+                  className={cn(rowCls(idx), "text-[14px] text-[var(--ds-blue)]")}
                 >
                   <Layers className="mt-[3px] size-3.5 shrink-0" />
                   在工具索引里看全部 {res.tools.length} 个结果
@@ -259,7 +259,7 @@ export default function CommandPalette({
                       <span className="block truncate text-[14px] font-medium">
                         <Mark text={issue.title} q={q.trim()} />
                       </span>
-                      <span className="mt-1 block text-[12px] text-[var(--muted-foreground)]">
+                      <span className="mt-1 block text-[14px] text-[var(--muted-foreground)]">
                         {issueLabel(issue.id)} · {issue.date}
                       </span>
                     </span>
@@ -277,11 +277,11 @@ export default function CommandPalette({
                       <span className="block truncate text-[14px] font-medium">
                         <Mark text={article.title} q={q.trim()} />
                       </span>
-                      <span className="mt-1 block truncate text-[12px] text-[var(--muted-foreground)]">
+                      <span className="mt-1 block truncate text-[14px] text-[var(--muted-foreground)]">
                         <Mark text={article.point ?? ""} q={q.trim()} />
                       </span>
                     </span>
-                    <span className="mt-1 shrink-0 rounded-md bg-[var(--muted)] px-1.5 py-1 text-[11px] text-[#69717f]">{issueLabel(article.src)}</span>
+                    <span className="mt-1 shrink-0 rounded-md bg-[var(--muted)] px-1.5 py-1 text-[14px] text-[#69717f]">{issueLabel(article.src)}</span>
                   </button>
                 );
               })}
@@ -289,7 +289,7 @@ export default function CommandPalette({
           )}
 
           {empty && (
-            <div className="px-2.5 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
+            <div className="px-2.5 py-10 text-center text-[14px] text-[var(--muted-foreground)]">
               没找到「{q.trim()}」。
               <br />
               试试用途词：抠图、渐变、字体、图标、动效、3D、截图、压缩、开源。
@@ -297,7 +297,7 @@ export default function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center gap-3 border-t bg-[#fafbfd] px-4 py-2 text-[11px] text-[#8b93a1]">
+        <div className="flex items-center gap-3 border-t bg-[#fafbfd] px-4 py-2 text-[14px] text-[#8b93a1]">
           <span className="flex items-center gap-1">
             <ArrowUp className="size-3" />
             <ArrowDown className="size-3" /> 选择
@@ -314,6 +314,6 @@ export default function CommandPalette({
 
 function GroupHead({ label }: { label: string }) {
   return (
-    <div className="px-2.5 pb-1 pt-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9aa1ad]">{label}</div>
+    <div className="px-2.5 pb-1 pt-2.5 text-[14px] font-semibold uppercase tracking-[0.14em] text-[#9aa1ad]">{label}</div>
   );
 }

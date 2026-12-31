@@ -215,14 +215,14 @@ function SectionHead({
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ds-blue)]">
+        <p className="mb-2 text-[16px] font-semibold uppercase tracking-[0.14em] text-[var(--ds-blue)]">
           {eyebrow}
         </p>
-        <h2 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.01em] text-[var(--ds-ink)] md:text-[28px]">
+        <h2 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.01em] text-[var(--ds-ink)] md:text-[24px]">
           {title}
         </h2>
         {desc && (
-          <p className="mt-2 max-w-xl text-[13px] leading-[1.7] text-[var(--muted-foreground)]">{desc}</p>
+          <p className="mt-2 max-w-xl text-[16px] leading-[1.7] text-[var(--muted-foreground)]">{desc}</p>
         )}
       </div>
       {right}
@@ -240,7 +240,7 @@ function Pill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md px-4 py-2 text-[12px] font-medium leading-4",
+        "inline-flex items-center gap-1 rounded-md px-4 py-2 text-[16px] font-medium leading-4",
         tone === "default" && "bg-[var(--muted)] text-[#6b7280]",
         tone === "blue" && "bg-[var(--secondary)] text-[var(--secondary-foreground)]",
         tone === "dex" && "bg-[var(--ds-blue)]/10 text-[var(--ds-blue)]"
@@ -269,16 +269,16 @@ function ArticleCard({ a }: { a: Article }) {
   const body = (
     <div className="relative flex h-full w-full flex-col px-4 py-4">
       <div className="flex items-start gap-2">
-        <span className="min-w-0 flex-1 text-[14px] font-semibold leading-snug transition-colors group-hover/art:text-[var(--ds-blue)]">
+        <span className="min-w-0 flex-1 text-[16px] font-semibold leading-snug transition-colors group-hover/art:text-[var(--ds-blue)]">
           {a.title}
         </span>
         {a.url ? (
           <ArrowUpRight className="mt-[3px] size-3.5 shrink-0 text-[#c3c9d4] transition-all duration-200 group-hover/art:-translate-y-0.5 group-hover/art:translate-x-0.5 group-hover/art:text-[var(--ds-blue)]" />
         ) : (
-          <span className="mt-[2px] shrink-0 text-[12px] leading-4 text-[var(--ds-faint-strong)]">暂无链接</span>
+          <span className="mt-[2px] shrink-0 text-[16px] leading-4 text-[var(--ds-faint-strong)]">暂无链接</span>
         )}
       </div>
-      <p className="mt-2 line-clamp-2 min-h-[42px] text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="mt-2 line-clamp-2 min-h-[42px] text-[16px] leading-relaxed text-[var(--muted-foreground)]">
         {a.point}
       </p>
       <div className="mt-auto flex flex-wrap gap-2 pt-2">
@@ -326,7 +326,7 @@ function ToolChip({ t, onPick }: { t: Tool; onPick: (t: Tool) => void }) {
     <button
       onClick={() => onPick(t)}
       aria-label={`在工具索引里查看 ${t.name}`}
-      className="flex items-center gap-2 rounded-full border bg-white px-3.5 py-2 text-left text-[13px] font-medium text-[var(--ds-body)] transition-colors hover:border-[var(--ds-blue)]/40 hover:text-[var(--ds-blue)]"
+      className="flex items-center gap-2 rounded-full border bg-white px-3.5 py-2 text-left text-[16px] font-medium text-[var(--ds-body)] transition-colors hover:border-[var(--ds-blue)]/40 hover:text-[var(--ds-blue)]"
     >
       <span className="size-1.5 shrink-0 rounded-full bg-[var(--ds-blue)]/70" />
       {t.name}
@@ -358,7 +358,7 @@ type FilterItem = { key: string; label: string; count: number; active: boolean }
 function RailGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="mb-1 px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
+      <div className="mb-1 px-1 text-[16px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
         {label}
       </div>
       <div className="space-y-[1px]">{children}</div>
@@ -372,7 +372,7 @@ function RailRow({ item, onClick }: { item: FilterItem; onClick: () => void }) {
       onClick={onClick}
       aria-pressed={item.active}
       className={cn(
-        "flex min-h-12 w-full items-center gap-2 rounded-md px-4 py-2 text-left text-[13px] transition-colors",
+        "flex min-h-12 w-full items-center gap-2 rounded-md px-4 py-2 text-left text-[16px] transition-colors",
         item.active
           ? "bg-[#eef2ff] font-medium text-[#3c52c9]"
           : item.count === 0
@@ -381,7 +381,7 @@ function RailRow({ item, onClick }: { item: FilterItem; onClick: () => void }) {
       )}
     >
       <span className="truncate">{item.label}</span>
-      <span className="ml-auto tabular-nums text-[11px] opacity-60">{item.count}</span>
+      <span className="ml-auto tabular-nums text-[16px] opacity-60">{item.count}</span>
     </button>
   );
 }
@@ -417,7 +417,12 @@ function V3Home({ latest, onOpenIssue, onGo }: { latest: Issue; onOpenIssue: (id
       <section className="v3-section v3-featured-tools">
         <div className="v3-section-head"><div><p className="v3-kicker">FROM THIS ISSUE</p><h2>本期工具</h2></div><button className="v3-text-action" onClick={() => onGo("tools")}>查看全部 DEX 工具 <ArrowUpRight className="size-4" /></button></div>
         <div className="v3-tool-preview">
-          {featuredTools.map((t) => <button key={t.name} onClick={() => onGo("tools")}><span><strong>{t.name}</strong><em>{t.use}</em></span><ArrowUpRight className="size-4" /></button>)}
+          {featuredTools.map((t) => {
+            const body = <><span><strong>{t.name}</strong><em>{t.use}</em></span>{t.url ? <ArrowUpRight className="size-4" /> : <span className="v3-no-link">暂无链接</span>}</>;
+            return t.url
+              ? <a key={t.name} className="v3-tool-preview-row" href={t.url} target="_blank" rel="noopener noreferrer" aria-label={"打开 " + t.name + "（新窗口）"}>{body}</a>
+              : <div key={t.name} className="v3-tool-preview-row" aria-description="该工具暂无外链">{body}</div>;
+          })}
         </div>
       </section>
 
@@ -497,7 +502,7 @@ function FilterGroups({
         {tags.length > 8 && (
           <button
             onClick={() => setShowAllTags((v) => !v)}
-            className="mt-1 flex min-h-12 w-full items-center rounded-md px-4 py-2 text-left text-[12px] font-medium text-[var(--ds-blue)] hover:bg-[var(--muted)]"
+            className="mt-1 flex min-h-12 w-full items-center rounded-md px-4 py-2 text-left text-[16px] font-medium text-[var(--ds-blue)] hover:bg-[var(--muted)]"
           >
             {showAllTags ? "收起" : `更多 ${tags.length - 8}`}
             <ChevronDown className={cn("ml-1 size-3.5 transition-transform", showAllTags && "rotate-180")} />
@@ -519,7 +524,7 @@ function FilterGroups({
       </RailGroup>
 
       <details className="group" open>
-        <summary className="mb-1 flex cursor-pointer list-none items-center justify-between px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
+        <summary className="mb-1 flex cursor-pointer list-none items-center justify-between px-1 text-[16px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
           期号
           <ChevronDown className="size-3 transition-transform group-open:rotate-180" />
         </summary>
@@ -786,8 +791,8 @@ export default function App() {
               <BookMark className="relative size-[21px]" />
             </span>
             <span className="flex flex-col items-start leading-none">
-              <span className="text-[15px] font-semibold tracking-tight">设计拾遗</span>
-              <span className="mt-[3px] text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+              <span className="text-[16px] font-semibold tracking-tight">设计拾遗</span>
+              <span className="mt-[3px] text-[16px] font-semibold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
                 design glean
               </span>
             </span>
@@ -800,7 +805,7 @@ export default function App() {
                 onClick={() => go(n.id)}
                 aria-current={view === n.id ? "page" : undefined}
                 className={cn(
-                  "relative whitespace-nowrap rounded-lg px-3 py-2 text-[14px] font-medium transition-colors",
+                  "relative whitespace-nowrap rounded-lg px-3 py-2 text-[16px] font-medium transition-colors",
                   view === n.id
                     ? "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
                     : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--ds-ink)]"
@@ -815,11 +820,11 @@ export default function App() {
           <button
             onClick={() => setPaletteOpen(true)}
             aria-label="搜索工具、文章、期号（⌘K）"
-            className="ml-auto flex h-11 shrink-0 items-center gap-2 rounded-lg border bg-[var(--muted)]/60 px-4 text-left text-[13px] text-[#586174] transition-colors hover:border-[#cfd6e4] hover:bg-white sm:w-full sm:max-w-[260px]"
+            className="ml-auto flex h-11 shrink-0 items-center gap-2 rounded-lg border bg-[var(--muted)]/60 px-4 text-left text-[16px] text-[#586174] transition-colors hover:border-[#cfd6e4] hover:bg-white sm:w-full sm:max-w-[260px]"
           >
             <Search className="size-3.5 shrink-0" />
             <span className="hidden truncate sm:inline">搜索工具、文章、期号…</span>
-            <span className="ml-auto hidden shrink-0 items-center gap-1 rounded border bg-white px-1 py-1 text-[10px] text-[#a3a9b4] sm:flex">
+            <span className="ml-auto hidden shrink-0 items-center gap-1 rounded border bg-white px-1 py-1 text-[16px] text-[#a3a9b4] sm:flex">
               <Command className="size-2.5" />K
             </span>
           </button>
@@ -833,7 +838,7 @@ export default function App() {
               onClick={() => go(n.id)}
               aria-current={view === n.id ? "page" : undefined}
               className={cn(
-                "min-h-11 shrink-0 rounded-lg px-2 py-1 text-[13px] font-medium",
+                "min-h-11 shrink-0 rounded-lg px-2 py-1 text-[16px] font-medium",
                 view === n.id
                   ? "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
                   : "text-[var(--muted-foreground)]"
@@ -872,7 +877,7 @@ export default function App() {
 
                 <div className="relative flex flex-col justify-center px-6 pb-5 pt-[88px] md:h-full md:px-10 md:py-0">
                   <BlurFade delay={0.05}>
-                    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-[12px] backdrop-blur">
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-[16px] backdrop-blur">
                       <span className="relative flex size-1.5">
                         <span className="ds-ping absolute inline-flex size-full animate-ping rounded-full bg-[var(--ds-blue)] opacity-70" />
                         <span className="relative inline-flex size-1.5 rounded-full bg-[var(--ds-blue)]" />
@@ -882,7 +887,7 @@ export default function App() {
                   </BlurFade>
 
                   <BlurFade delay={0.1}>
-                    <h1 className="text-[32px] font-semibold leading-[1.15] tracking-tight md:text-[42px]">
+                    <h1 className="text-[32px] font-semibold leading-[1.15] tracking-tight md:text-[48px]">
                       把设计圈的碎片
                       <br />
                       <span className="text-gradient-blue">拾成一册</span>
@@ -890,7 +895,7 @@ export default function App() {
                   </BlurFade>
 
                   <BlurFade delay={0.16}>
-                    <p className="mt-3 max-w-[460px] text-pretty text-[14px] leading-relaxed text-[var(--muted-foreground)]">
+                    <p className="mt-3 max-w-[460px] text-pretty text-[16px] leading-relaxed text-[var(--muted-foreground)]">
                       以 DEX 周刊为核心，每期拆成工具、文章、案例与 AI 动态；其他周刊作为辅助，按来源保留。
                     </p>
                   </BlurFade>
@@ -909,10 +914,10 @@ export default function App() {
                       key={s.l}
                       className="flex flex-col px-2 sm:flex-row sm:items-baseline sm:gap-2 sm:px-0"
                     >
-                      <span className="text-[22px] font-semibold tabular-nums leading-none tracking-tight text-[var(--ds-ink)]">
+                      <span className="text-[24px] font-semibold tabular-nums leading-none tracking-tight text-[var(--ds-ink)]">
                         {s.v}
                       </span>
-                      <span className="mt-1.5 text-[12px] leading-4 text-[var(--muted-foreground)] sm:mt-0">
+                      <span className="mt-1.5 text-[16px] leading-4 text-[var(--muted-foreground)] sm:mt-0">
                         {s.l}
                       </span>
                     </div>
@@ -921,7 +926,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-3">
                   <ShimmerButton
                     onClick={() => openIssue(latest.id)}
-                    className="h-10 px-5 text-[14px] font-medium shadow-[0_8px_24px_-10px_rgba(77,107,254,.9)]"
+                    className="h-10 px-5 text-[16px] font-medium shadow-[0_8px_24px_-10px_rgba(77,107,254,.9)]"
                     background="var(--ds-blue)"
                     shimmerColor="#dbe3ff"
                   >
@@ -951,12 +956,12 @@ export default function App() {
               <div className="relative overflow-hidden rounded-2xl bg-white">
                 <div className="grid gap-8 p-6 md:grid-cols-[1.35fr_1fr] md:p-8">
                   <div>
-                    <div className="mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+                    <div className="mb-2 flex items-center gap-2 text-[16px] text-[var(--muted-foreground)]">
                       <Pill tone="dex">{latest.no}</Pill>
                       <CalendarDays className="size-3.5" /> {latest.date}
                     </div>
                     <h3 className="text-[24px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ds-ink)]">{latest.title}</h3>
-                    <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ds-body)]">{latest.lead}</p>
+                    <p className="mt-3 text-[16px] leading-[1.85] text-[var(--ds-body)]">{latest.lead}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {latest.points.map((p) => (
                         <Pill key={p}>{p}</Pill>
@@ -971,7 +976,7 @@ export default function App() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`打开 ${latest.no} 原始邮件（新窗口）`}
-                        className="text-[13px] text-[var(--muted-foreground)] underline-offset-4 hover:text-[var(--ds-blue)] hover:underline"
+                        className="text-[16px] text-[var(--muted-foreground)] underline-offset-4 hover:text-[var(--ds-blue)] hover:underline"
                       >
                         原始邮件
                       </a>
@@ -980,10 +985,10 @@ export default function App() {
 
                   <div className="rounded-xl bg-[var(--ds-paper)] p-4">
                     <div className="mb-3 flex items-center justify-between">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
+                      <span className="text-[16px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                         本期工具
                       </span>
-                      <span className="text-[12px] text-[var(--muted-foreground)]">{toolsFor(latest.id).length} 个</span>
+                      <span className="text-[16px] text-[var(--muted-foreground)]">{toolsFor(latest.id).length} 个</span>
                     </div>
                     <ul className="space-y-2.5">
                       {toolsFor(latest.id)
@@ -1001,15 +1006,15 @@ export default function App() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   aria-label={`打开 ${t.name}（新窗口）`}
-                                  className="inline-flex items-center gap-1 truncate text-[13px] font-semibold underline-offset-4 hover:text-[var(--ds-blue)] hover:underline"
+                                  className="inline-flex items-center gap-1 truncate text-[16px] font-semibold underline-offset-4 hover:text-[var(--ds-blue)] hover:underline"
                                 >
                                   {t.name}
                                   <ArrowUpRight className="size-3 shrink-0 opacity-50" />
                                 </a>
                               ) : (
-                                <p className="truncate text-[13px] font-semibold">{t.name}</p>
+                                <p className="truncate text-[16px] font-semibold">{t.name}</p>
                               )}
-                              <p className="line-clamp-2 pr-5 text-[12px] leading-snug text-[var(--muted-foreground)]">
+                              <p className="line-clamp-2 pr-5 text-[16px] leading-snug text-[var(--muted-foreground)]">
                                 {t.use}
                               </p>
                             </div>
@@ -1020,7 +1025,7 @@ export default function App() {
                       onClick={() => {
                         nav({ dex: true, src: "全部", view: "tools", tag: [], cat: [], iss: [], flag: [], q: "" });
                       }}
-                      className="mt-3 text-[12px] font-medium text-[var(--ds-blue)] hover:underline"
+                      className="mt-3 text-[16px] font-medium text-[var(--ds-blue)] hover:underline"
                     >
                       查看全部工具 →
                     </button>
@@ -1049,13 +1054,13 @@ export default function App() {
                             aria-label={`查看 ${i.no}：${i.title}`}
                             className="block w-full p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ds-blue)]/45"
                           >
-                            <div className="mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+                            <div className="mb-2 flex items-center gap-2 text-[16px] text-[var(--muted-foreground)]">
                               <Pill tone="dex">{i.no}</Pill>
                               <span>{i.date}</span>
                               <span className="ml-auto">{toolsFor(i.id).length} 个工具</span>
                             </div>
-                            <h3 className="text-[17px] font-semibold leading-[1.4] tracking-[-0.005em] text-[var(--ds-ink)]">{i.title}</h3>
-                            <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+                            <h3 className="text-[18px] font-semibold leading-[1.4] tracking-[-0.005em] text-[var(--ds-ink)]">{i.title}</h3>
+                            <p className="mt-2 line-clamp-3 text-[16px] leading-relaxed text-[var(--muted-foreground)]">
                               {i.lead}
                             </p>
                             <div className="mt-3 flex flex-wrap gap-2">
@@ -1070,18 +1075,18 @@ export default function App() {
                   ))}
               </div>
               {!q && restDex.length > 6 && (
-                <button onClick={() => setShowAllArchive((v) => !v)} className="mt-4 text-[13px] font-medium text-[var(--ds-blue)] hover:underline">
+                <button onClick={() => setShowAllArchive((v) => !v)} className="mt-4 text-[16px] font-medium text-[var(--ds-blue)] hover:underline">
                   {showAllArchive ? "收起往期" : `展开其余 ${restDex.length - 6} 期`}
                 </button>
               )}
               {!restDex.some((i) => hit(`${i.title} ${i.lead}`)) && (
-                <p className="py-8 text-center text-[13px] text-[var(--muted-foreground)]">没有匹配的往期。</p>
+                <p className="py-8 text-center text-[16px] text-[var(--muted-foreground)]">没有匹配的往期。</p>
               )}
             </section>
 
             {/* 工具跑马灯 */}
             <section className="mt-12 overflow-hidden rounded-2xl bg-[var(--ds-paper)] py-5">
-              <p className="mb-3 px-6 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
+              <p className="mb-3 px-6 text-[16px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
                 DEX 收录的部分工具
               </p>
               {reduceMotion ? (
@@ -1101,7 +1106,7 @@ export default function App() {
                     <button
                       onClick={() => setAllChips((v) => !v)}
                       aria-expanded={allChips}
-                      className="mt-3 inline-flex min-h-12 items-center rounded px-1 text-[13px] font-medium text-[var(--ds-blue)] underline-offset-4 hover:underline"
+                      className="mt-3 inline-flex min-h-12 items-center rounded px-1 text-[16px] font-medium text-[var(--ds-blue)] underline-offset-4 hover:underline"
                     >
                       {allChips ? "收起" : `展开全部 ${dexTools().length} 个工具`}
                     </button>
@@ -1139,8 +1144,8 @@ export default function App() {
                   <div key={name}>
                     <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <h3 className="text-[16px] font-semibold tracking-[-0.005em] text-[var(--ds-ink)]">{name}</h3>
-                      <span className="text-[12px] text-[var(--muted-foreground)]">{list.length} 期</span>
-                      <span className="hidden text-[12px] text-[var(--muted-foreground)] sm:block">
+                      <span className="text-[16px] text-[var(--muted-foreground)]">{list.length} 期</span>
+                      <span className="hidden text-[16px] text-[var(--muted-foreground)] sm:block">
                         · {NEWSLETTER_NOTE[name]}
                       </span>
                     </div>
@@ -1152,19 +1157,19 @@ export default function App() {
                           aria-label={`查看 ${i.newsletter} ${i.no}：${i.title}`}
                           className="card-hover rounded-xl bg-[var(--ds-paper)] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-blue)]/45"
                         >
-                          <div className="mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+                          <div className="mb-2 flex items-center gap-2 text-[16px] text-[var(--muted-foreground)]">
                             {i.no !== i.date.slice(5) && <Pill>{i.no}</Pill>}
                             <span>{i.date}</span>
                           </div>
-                          <h4 className="text-[14px] font-semibold leading-snug">{i.title}</h4>
-                          <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+                          <h4 className="text-[16px] font-semibold leading-snug">{i.title}</h4>
+                          <p className="mt-2 line-clamp-2 text-[16px] leading-relaxed text-[var(--muted-foreground)]">
                             {i.lead}
                           </p>
                         </button>
                       ))}
                     </div>
                     {!q && list.length > 1 && (
-                      <button onClick={() => setExpandedOther((v) => ({ ...v, [name]: !v[name] }))} className="mt-3 text-[13px] font-medium text-[var(--ds-blue)] hover:underline">
+                      <button onClick={() => setExpandedOther((v) => ({ ...v, [name]: !v[name] }))} className="mt-3 text-[16px] font-medium text-[var(--ds-blue)] hover:underline">
                         {expandedOther[name] ? "收起其余期数" : `展开其余 ${list.length - 1} 期`}
                       </button>
                     )}
@@ -1192,7 +1197,7 @@ export default function App() {
                   onClick={() => nav({ dex: !dexOnly })}
                   aria-pressed={dexOnly}
                   className={cn(
-                    "hidden items-center gap-2 rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors lg:flex",
+                    "hidden items-center gap-2 rounded-lg border px-3 py-2 text-[16px] font-medium transition-colors lg:flex",
                     dexOnly
                       ? "border-[var(--ds-blue)]/30 bg-[var(--secondary)] text-[var(--secondary-foreground)]"
                       : "bg-white text-[var(--muted-foreground)] hover:text-[var(--ds-ink)]"
@@ -1211,7 +1216,7 @@ export default function App() {
                   aria-selected={group === g.id}
                   onClick={() => nav({ group: g.id, subcat: "", tag: [], cat: [] })}
                   className={cn(
-                    "shrink-0 rounded-lg px-3.5 py-2 text-[13px] font-medium transition-colors",
+                    "shrink-0 rounded-lg px-3.5 py-2 text-[16px] font-medium transition-colors",
                     group === g.id ? "bg-[var(--ds-blue)] text-white" : "bg-white text-[var(--muted-foreground)] hover:text-[var(--ds-ink)]"
                   )}
                 >{g.label}</button>
@@ -1223,7 +1228,7 @@ export default function App() {
                 onClick={() => nav({ dex: !dexOnly })}
                 aria-pressed={dexOnly}
                 className={cn(
-                  "flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border px-3 text-[13px] font-medium transition-colors",
+                  "flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border px-3 text-[16px] font-medium transition-colors",
                   dexOnly
                     ? "border-[var(--ds-blue)]/30 bg-[var(--secondary)] text-[var(--secondary-foreground)]"
                     : "bg-white text-[var(--muted-foreground)]"
@@ -1233,12 +1238,12 @@ export default function App() {
               </button>
               <button
                 onClick={() => setRailOpen(true)}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border bg-white px-3 text-[13px] font-medium text-[#5c6470]"
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border bg-white px-3 text-[16px] font-medium text-[#5c6470]"
               >
                 <SlidersHorizontal className="size-3.5" />
                 筛选
                 {activeCount > 0 && (
-                  <span className="rounded-full bg-[var(--ds-blue)] px-1.5 text-[11px] font-semibold text-white">
+                  <span className="rounded-full bg-[var(--ds-blue)] px-1.5 text-[16px] font-semibold text-white">
                     {activeCount}
                   </span>
                 )}
@@ -1250,13 +1255,13 @@ export default function App() {
                 <div className="lg:sticky lg:top-[84px]">
                 <div className="space-y-[18px] rounded-2xl border bg-white p-3.5 lg:max-h-[calc(100dvh-108px)] lg:overflow-y-auto lg:overscroll-contain">
                   <div className="flex items-center justify-between px-1">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
+                    <span className="text-[16px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
                       筛选
                     </span>
                     <button
                       onClick={resetFilters}
                       className={cn(
-                        "-mr-1 h-12 min-w-12 rounded px-2 text-[12px] underline-offset-2 hover:underline",
+                        "-mr-1 h-12 min-w-12 rounded px-2 text-[16px] underline-offset-2 hover:underline",
                         activeCount ? "text-[var(--ds-blue)]" : "pointer-events-none text-[#c2c8d2]"
                       )}
                     >
@@ -1293,7 +1298,7 @@ export default function App() {
                           key={`${dim}-${v}`}
                           onClick={() => toggleDim(dim, v)}
                           aria-label={`移除筛选：${dim === "issue" ? issueLabel(v) : v}`}
-                          className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                          className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[16px] text-[#3c52c9] hover:border-[#b9c8ef]"
                         >
                           {dim === "issue" ? issueLabel(v) : v}
                           <X className="size-3" />
@@ -1304,7 +1309,7 @@ export default function App() {
                       <button
                         onClick={() => nav({ subcat: "" })}
                         aria-label={`移除子类浏览范围：${subcat}`}
-                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[16px] text-[#3c52c9] hover:border-[#b9c8ef]"
                       >
                         子类：{subcat}
                         <X className="size-3" />
@@ -1314,7 +1319,7 @@ export default function App() {
                       <button
                         onClick={() => nav({ dex: false })}
                         aria-label="移除筛选：只看 DEX"
-                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[16px] text-[#3c52c9] hover:border-[#b9c8ef]"
                       >
                         只看 DEX
                         <X className="size-3" />
@@ -1324,7 +1329,7 @@ export default function App() {
                       <button
                         onClick={() => nav({ q: "" })}
                         aria-label={`移除关键词 ${q}`}
-                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[16px] text-[#3c52c9] hover:border-[#b9c8ef]"
                       >
                         关键词「{q}」
                         <X className="size-3" />
@@ -1333,7 +1338,7 @@ export default function App() {
                   </div>
                 )}
 
-                <p className="mb-4 text-[12px] text-[var(--muted-foreground)]">
+                <p className="mb-4 text-[16px] text-[var(--muted-foreground)]">
                   {tools.length === (dexOnly ? dexCount : DATA.tools.length) ? (
                     <>
                       共{" "}
@@ -1361,8 +1366,8 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="rounded-2xl bg-[var(--ds-paper)] py-16 text-center">
-                    <p className="text-[13px] text-[var(--muted-foreground)]">没有同时满足这些条件的工具。</p>
-                    <button onClick={resetFilters} className="mt-2 text-[13px] text-[var(--ds-blue)] hover:underline">
+                    <p className="text-[16px] text-[var(--muted-foreground)]">没有同时满足这些条件的工具。</p>
+                    <button onClick={resetFilters} className="mt-2 text-[16px] text-[var(--ds-blue)] hover:underline">
                       清空筛选
                     </button>
                   </div>
@@ -1385,7 +1390,7 @@ export default function App() {
               <button
                 onClick={() => nav({ q: "" })}
                 aria-label={`移除关键词 ${q}`}
-                className="mb-3 inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                className="mb-3 inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[16px] text-[#3c52c9] hover:border-[#b9c8ef]"
               >
                 关键词「{q}」
                 <X className="size-3" />
@@ -1398,7 +1403,7 @@ export default function App() {
                   onClick={() => nav({ src: c })}
                   aria-pressed={srcSel === c}
                   className={cn(
-                    "rounded-2xl border px-4 py-2 text-[13px] transition-colors",
+                    "rounded-2xl border px-4 py-2 text-[16px] transition-colors",
                     srcSel === c
                       ? "border-[var(--ds-ink)] bg-[var(--ds-ink)] text-white"
                       : "bg-white text-[#5c6470] hover:border-[#cfd6e4]"
@@ -1416,7 +1421,7 @@ export default function App() {
               ))}
             </div>
             {!articles.length && (
-              <p className="py-16 text-center text-[13px] text-[var(--muted-foreground)]">没有匹配的文章。</p>
+              <p className="py-16 text-center text-[16px] text-[var(--muted-foreground)]">没有匹配的文章。</p>
             )}
           </section>
         )}
@@ -1440,15 +1445,15 @@ export default function App() {
                   const [y, mo] = m.month.split("-");
                   const inner = (
                     <>
-                      <div className="mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+                      <div className="mb-2 flex items-center gap-2 text-[16px] text-[var(--muted-foreground)]">
                         <BookOpen className="size-3.5" />
                         {y} 年 {Number(mo)} 月
                       </div>
                       <h3 className="text-[18px] font-semibold leading-[1.4] tracking-[-0.005em] text-[var(--ds-ink)]">{m.title}</h3>
-                      <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ds-body)]">{m.summary}</p>
+                      <p className="mt-3 text-[16px] leading-[1.85] text-[var(--ds-body)]">{m.summary}</p>
                       <ul className="mt-4 space-y-2">
                         {m.highlights.map((h) => (
-                          <li key={h} className="flex items-start gap-2 text-[13px] text-[#5c6470]">
+                          <li key={h} className="flex items-start gap-2 text-[16px] text-[#5c6470]">
                             <span className="mt-[7px] size-1 shrink-0 rounded-full bg-[var(--ds-blue)]" />
                             {h}
                           </li>
@@ -1472,7 +1477,7 @@ export default function App() {
                 })}
             </div>
             {!q && DATA.monthly.length > 1 && (
-              <button onClick={() => setShowAllMonthly((v) => !v)} className="mt-3 text-[13px] font-medium text-[var(--ds-blue)] hover:underline">
+              <button onClick={() => setShowAllMonthly((v) => !v)} className="mt-3 text-[16px] font-medium text-[var(--ds-blue)] hover:underline">
                 {showAllMonthly ? "收起旧月报" : `展开其余 ${DATA.monthly.length - 1} 个月报`}
               </button>
             )}
@@ -1481,7 +1486,7 @@ export default function App() {
 
         {/* ── 页脚 ── */}
         <footer className="mt-16 border-t pt-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-[12px] text-[var(--muted-foreground)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-[16px] text-[var(--muted-foreground)]">
             <p>
               本站共 {DATA.issues.length} 期 · {DATA.tools.length} 个工具 · {DATA.articles.length} 篇文章 · 覆盖{" "}
               {DATA.range} · 更新于 {DATA.updated}
@@ -1540,10 +1545,10 @@ export default function App() {
               className="absolute inset-x-0 bottom-0 flex max-h-[80vh] flex-col overflow-hidden rounded-t-2xl bg-white shadow-[0_-20px_50px_-20px_rgba(15,23,42,.35)]"
             >
               <div className="flex shrink-0 items-center justify-between border-b px-4 py-2">
-                <span className="text-[13px] font-semibold">
+                <span className="text-[16px] font-semibold">
                   筛选
                   {activeCount > 0 && (
-                    <span className="ml-2 rounded-full bg-[var(--ds-blue)] px-1.5 text-[11px] font-semibold text-white">
+                    <span className="ml-2 rounded-full bg-[var(--ds-blue)] px-1.5 text-[16px] font-semibold text-white">
                       {activeCount}
                     </span>
                   )}
@@ -1551,7 +1556,7 @@ export default function App() {
                 <button
                   onClick={resetFilters}
                   className={cn(
-                    "h-11 rounded px-2 text-[13px]",
+                    "h-11 rounded px-2 text-[16px]",
                     activeCount ? "text-[var(--ds-blue)]" : "pointer-events-none text-[#c2c8d2]"
                   )}
                 >
@@ -1573,7 +1578,7 @@ export default function App() {
               <div className="shrink-0 border-t bg-white px-4 py-3">
                 <button
                   onClick={() => setRailOpen(false)}
-                  className="h-12 w-full rounded-xl bg-[#3654da] text-[14px] font-medium text-white transition-colors hover:bg-[#2947c7]"
+                  className="h-12 w-full rounded-xl bg-[#3654da] text-[16px] font-medium text-white transition-colors hover:bg-[#2947c7]"
                 >
                   查看 {tools.length} 个结果
                 </button>
@@ -1680,7 +1685,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
           <X className="size-[18px]" />
         </button>
 
-        <div className="v3-issue-meta mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+        <div className="v3-issue-meta mb-2 flex items-center gap-2 text-[16px] text-[var(--muted-foreground)]">
           <Pill tone={issue.newsletter === "DEX 周刊" ? "dex" : "default"}>
             {issue.newsletter} {issue.no}
           </Pill>
@@ -1689,7 +1694,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
         <h2 id={titleId} className="pr-12 text-[24px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ds-ink)]">
           {issue.title}
         </h2>
-        <p className="v3-issue-lead mt-3 text-[14px] leading-[1.85] text-[var(--ds-body)]">{issue.lead}</p>
+        <p className="v3-issue-lead mt-3 text-[16px] leading-[1.85] text-[var(--ds-body)]">{issue.lead}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {issue.points.map((p) => (
             <Pill key={p}>{p}</Pill>
@@ -1699,7 +1704,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
         {tools.length > 0 && (
           <>
             <details open={tools.length <= 5} className="mt-8 group">
-            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[#586174]">
+            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[16px] font-semibold uppercase tracking-[0.12em] text-[#586174]">
               <span>本期工具 · {tools.length}</span><ChevronDown className="size-4 transition-transform group-open:rotate-180" />
             </summary>
             <div className="space-y-4">
@@ -1710,12 +1715,12 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
                   <div key={cat}>
                     <div className="mb-2 flex items-center gap-2">
                       <span
-                        className="rounded-md px-2 py-[3px] text-[12px] font-medium"
+                        className="rounded-md px-2 py-[3px] text-[16px] font-medium"
                         style={{ background: st.bg, color: st.fg }}
                       >
                         {cat}
                       </span>
-                      <span className="text-[11px] text-[var(--muted-foreground)]">{list.length} 个</span>
+                      <span className="text-[16px] text-[var(--muted-foreground)]">{list.length} 个</span>
                       <span className="h-px flex-1 bg-[var(--border)]" />
                     </div>
                     <div className="space-y-2">
@@ -1723,14 +1728,14 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
                         const inner = (
                           <>
                             <div className="flex items-start gap-2">
-                              <span className="min-w-0 flex-1 text-[14px] font-semibold">{t.name}</span>
+                              <span className="min-w-0 flex-1 text-[16px] font-semibold">{t.name}</span>
                               {t.url ? (
                                 <ArrowUpRight className="mt-[3px] size-3.5 shrink-0 text-[#c3c9d4] transition-all duration-200 group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5 group-hover/row:text-[var(--ds-blue)]" />
                               ) : (
-                                <span className="mt-[2px] shrink-0 text-[12px] leading-4 text-[var(--ds-faint-strong)]">暂无链接</span>
+                                <span className="mt-[2px] shrink-0 text-[16px] leading-4 text-[var(--ds-faint-strong)]">暂无链接</span>
                               )}
                             </div>
-                            <p className="mt-1 pr-6 text-[13px] leading-relaxed text-[var(--muted-foreground)]">{t.use}</p>
+                            <p className="mt-1 pr-6 text-[16px] leading-relaxed text-[var(--muted-foreground)]">{t.use}</p>
                           </>
                         );
                         const cls =
@@ -1770,7 +1775,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
         {arts.length > 0 && (
           <>
             <details open={arts.length <= 3} className="mt-8 group">
-            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[#586174]">
+            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[16px] font-semibold uppercase tracking-[0.12em] text-[#586174]">
               <span>本期文章 · {arts.length}</span><ChevronDown className="size-4 transition-transform group-open:rotate-180" />
             </summary>
             <div className="space-y-2">
@@ -1778,16 +1783,16 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
                 const inner = (
                   <>
                     <div className="flex items-start gap-2">
-                      <span className="min-w-0 flex-1 text-[14px] font-semibold">{a.title}</span>
+                      <span className="min-w-0 flex-1 text-[16px] font-semibold">{a.title}</span>
                       {a.url ? (
                         <ArrowUpRight className="mt-[3px] size-3.5 shrink-0 text-[#c3c9d4] transition-all duration-200 group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5 group-hover/row:text-[var(--ds-blue)]" />
                       ) : (
-                        <span className="mt-[2px] shrink-0 text-[12px] leading-4 text-[var(--ds-faint-strong)]">暂无链接</span>
+                        <span className="mt-[2px] shrink-0 text-[16px] leading-4 text-[var(--ds-faint-strong)]">暂无链接</span>
                       )}
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-2">
-                      {a.by && <span className="text-[11px] text-[var(--muted-foreground)]">{a.by}</span>}
-                      <p className="pr-6 text-[13px] leading-relaxed text-[var(--muted-foreground)]">{a.point}</p>
+                      {a.by && <span className="text-[16px] text-[var(--muted-foreground)]">{a.by}</span>}
+                      <p className="pr-6 text-[16px] leading-relaxed text-[var(--muted-foreground)]">{a.point}</p>
                     </div>
                   </>
                 );
@@ -1822,14 +1827,14 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={"打开 " + issue.no + " 公开原文（新窗口）"}
-              className="text-[13px] font-medium text-[var(--ds-blue)] hover:underline"
+              className="text-[16px] font-medium text-[var(--ds-blue)] hover:underline"
             >
               打开公开原文 →
             </a>
           ) : (
-            <span className="text-[13px] text-[var(--muted-foreground)]">原始邮件仅保存在本地工作区，未上传到公开站点</span>
+            <span className="text-[16px] text-[var(--muted-foreground)]">原始邮件仅保存在本地工作区，未上传到公开站点</span>
           )}
-          <span className="truncate text-[12px] text-[var(--muted-foreground)]">{publicUrl ? "Quaily · DEX 周刊" : "暂无公开原文地址"}</span>
+          <span className="truncate text-[16px] text-[var(--muted-foreground)]">{publicUrl ? "Quaily · DEX 周刊" : "暂无公开原文地址"}</span>
         </div>
       </motion.div>
     </motion.div>
