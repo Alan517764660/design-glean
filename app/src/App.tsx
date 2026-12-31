@@ -514,6 +514,9 @@ export default function App() {
   const [allChips, setAllChips] = useState(false);
   const reduceMotion = useReducedMotion();
   const [railOpen, setRailOpen] = useState(false);
+  const [showAllArchive, setShowAllArchive] = useState(false);
+  const [expandedOther, setExpandedOther] = useState<Record<string, boolean>>({});
+  const [showAllMonthly, setShowAllMonthly] = useState(false);
 
   const { view, q, src: srcSel, dex: dexOnly, issue: openId, group, subcat } = route;
   const fTags = route.tag;
@@ -993,7 +996,7 @@ export default function App() {
             <section className="mt-12">
               <SectionHead eyebrow="Archive" title="DEX 往期" desc="按时间倒序。点卡片进入本期详情。" />
               <div className="grid gap-4 md:grid-cols-2">
-                {restDex
+                {(showAllArchive || q ? restDex : restDex.slice(0, 6))
                   .filter((i) => hit(`${i.title} ${i.lead} ${i.points.join(" ")}`))
                   .map((i, idx) => (
                     <BlurFade key={i.id} delay={idx * 0.05} inView>
@@ -1029,6 +1032,11 @@ export default function App() {
                     </BlurFade>
                   ))}
               </div>
+              {!q && restDex.length > 6 && (
+                <button onClick={() => setShowAllArchive((v) => !v)} className="mt-4 text-[13px] font-medium text-[var(--ds-blue)] hover:underline">
+                  {showAllArchive ? "收起往期" : `展开其余 \${restDex.length - 6} 期`}
+                </button>
+              )}
               {!restDex.some((i) => hit(`${i.title} ${i.lead}`)) && (
                 <p className="py-8 text-center text-[13px] text-[var(--muted-foreground)]">没有匹配的往期。</p>
               )}
