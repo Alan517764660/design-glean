@@ -46,8 +46,8 @@ export interface Dataset {
 }
 
 export const DATA = {
-  updated: "2026-11-30",
-  range: "2026-09-01 → 2026-11-24",
+  updated: "2026-12-31",
+  range: "2026-09-01 → 2026-12-24",
 
   issues: [
     {
