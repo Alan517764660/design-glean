@@ -831,7 +831,7 @@ export default function App() {
                   <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(255,255,255,.93)_0%,rgba(255,255,255,.88)_28%,rgba(255,255,255,.58)_40%,rgba(255,255,255,.16)_50%,rgba(255,255,255,0)_60%)] md:block" />
                 </div>
 
-                <div className="relative flex flex-col justify-center px-6 pb-5 pt-[124px] md:h-full md:px-10 md:py-0">
+                <div className="relative flex flex-col justify-center px-6 pb-5 pt-[88px] md:h-full md:px-10 md:py-0">
                   <BlurFade delay={0.05}>
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-[12px] backdrop-blur">
                       <span className="relative flex size-1.5">
@@ -1521,7 +1521,7 @@ export default function App() {
               <div className="shrink-0 border-t bg-white px-4 py-3">
                 <button
                   onClick={() => setRailOpen(false)}
-                  className="h-12 w-full rounded-xl bg-[var(--ds-blue)] text-[14px] font-medium text-white transition-colors hover:bg-[#3f5cf0]"
+                  className="h-12 w-full rounded-xl bg-[#3654da] text-[14px] font-medium text-white transition-colors hover:bg-[#2947c7]"
                 >
                   查看 {tools.length} 个结果
                 </button>

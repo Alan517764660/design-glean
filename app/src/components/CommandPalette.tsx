@@ -160,7 +160,7 @@ export default function CommandPalette({
 
   const rowCls = (i: number) =>
     cn(
-      "flex w-full items-start gap-3 rounded-lg px-2.5 py-2 text-left transition-colors",
+      "flex w-full flex-wrap items-start gap-3 rounded-lg px-2.5 py-2 text-left transition-colors sm:flex-nowrap",
       i === active ? "bg-[var(--muted)]" : "hover:bg-[var(--muted)]/70"
     );
 
@@ -189,14 +189,14 @@ export default function CommandPalette({
               setActive(0);
             }}
             placeholder="搜索工具、文章或期号…"
-            className="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#9aa1ad]"
+            className="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#586174]"
           />
           {q && (
             <button onClick={() => setQ("")} className="rounded p-0.5 text-[var(--muted-foreground)] hover:text-[var(--ds-ink)]" aria-label="清空">
               <X className="size-4" />
             </button>
           )}
-          <button onClick={onClose} className="rounded border px-1.5 py-1 text-[11px] text-[#9aa1ad] hover:text-[var(--ds-ink)]">
+          <button onClick={onClose} className="rounded border px-1.5 py-1 text-[11px] text-[#586174] hover:text-[var(--ds-ink)]">
             esc
           </button>
         </div>
@@ -218,7 +218,7 @@ export default function CommandPalette({
                 return (
                   <button key={`t-${tool.name}`} data-idx={i} onMouseMove={() => setActive(i)} onClick={() => run({ kind: "tool", tool })} className={rowCls(i)}>
                     <Sparkles className="mt-[3px] size-3.5 shrink-0 text-[#b9c2d2]" />
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 w-full flex-1 sm:w-auto">
                       <span className="block truncate text-[14px] font-medium">
                         <Mark text={tool.name} q={q.trim()} />
                       </span>
@@ -226,7 +226,7 @@ export default function CommandPalette({
                         <Mark text={tool.use ?? ""} q={q.trim()} />
                       </span>
                     </span>
-                    <span className="mt-1 flex basis-full flex-wrap items-center gap-2 sm:basis-auto sm:shrink-0">
+                    <span className="mt-1 flex w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">
                       <span className="rounded-md bg-[var(--muted)] px-1.5 py-1 text-[11px] text-[#69717f]">{tool.cat}</span>
                       <span className={cn("rounded-md px-1.5 py-1 text-[11px]", isDex(tool.src) ? "bg-[#eef2ff] text-[#3c52c9]" : "bg-[#f4f5f7] text-[#7b8290]")}>
                         {issueLabel(tool.src)}
@@ -255,7 +255,7 @@ export default function CommandPalette({
                 return (
                   <button key={`i-${issue.id}`} data-idx={i} onMouseMove={() => setActive(i)} onClick={() => run({ kind: "issue", issue })} className={rowCls(i)}>
                     <FileText className="mt-[3px] size-3.5 shrink-0 text-[#b9c2d2]" />
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 w-full flex-1 sm:w-auto">
                       <span className="block truncate text-[14px] font-medium">
                         <Mark text={issue.title} q={q.trim()} />
                       </span>
@@ -273,7 +273,7 @@ export default function CommandPalette({
                 return (
                   <button key={`a-${article.title}`} data-idx={i} onMouseMove={() => setActive(i)} onClick={() => run({ kind: "article", article })} className={rowCls(i)}>
                     <FileText className="mt-[3px] size-3.5 shrink-0 text-[#b9c2d2]" />
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 w-full flex-1 sm:w-auto">
                       <span className="block truncate text-[14px] font-medium">
                         <Mark text={article.title} q={q.trim()} />
                       </span>
