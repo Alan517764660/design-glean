@@ -1,0 +1,695 @@
+{
+ "362": {
+  "no": 362,
+  "title": "#362 独立开发者新三件套",
+  "date": "2026-09-01",
+  "intro": "dingyi @DEX周刊 本期封面来自 on.design，新时代的 dribbble，还没拿到邀请码。 本周出现了很多录屏/截图类的工具，已经变成独立开发者新的三件套了。以前是笔记、记账、todo，现在变成了录屏、AI 套壳、终端。下面 Products 分类收录了几个我觉得还不错的。然后之前提到的 whatships.com 也更新了一个 tools 页面，专门收集所有视频制作类的工具，当然还有 studio 页面，如果你是动画设计师或视频制作高手，欢迎来提交内容或转发给需要的朋友。 最近依旧沉迷 vibe coding，但已经明显出现厌倦的状态了，拼了命的用 Grok 根本用不完，这还不包括其他各种平台的。 你以为在控制 AI，君临天下似的，其实呢，是 token 在控制你。你品，你细品。",
+  "sections": [
+   {
+    "name": "Resources",
+    "items": [
+     {
+      "name": "vgpu",
+      "desc": "Vercel 发布了 vgpu，一套面向 WebGPU Shader 的跨环境工具链，给了很多例子，把这东西扔给 agent 就能做出很多非常高级的动效。",
+      "url": "https://vgpu.sh/"
+     },
+     {
+      "name": "Textures",
+      "desc": "Textures 是一个轻量的在线图像滤镜实验工具，通过叠加颗粒、纹理和触感效果，帮助设计师快速把普通图片处理成更具材质感与视觉个性的作品。 其他： CSS Units - 一份 CSS 计量单位完整指南，会在浏览器中实时演示各种单位，并提供整本 PDF 下载。 Pixlo - 一款把静态图片转化为动态叙事素材的视觉创作工具。 Perspectivo - 为 Figma 矢量图形、文字、组和画框添加可逆的 3D 透视或球面变形，同时保留可编辑的矢量与图层属性。 Balsa UI - Shader Lab - basement.studio 的实时视觉实验工具更新了，现在有社区功能了。",
+      "url": "https://texture.fayaz.workers.dev/"
+     }
+    ]
+   },
+   {
+    "name": "Cases",
+    "items": [
+     {
+      "name": "DesignCode",
+      "desc": "DesignCode 也重新改版了，有了 AI 让制作 WebGL 和 shader 变得异常简单，谁都能做出非常复杂酷炫的效果了。另外他的设计风格没有之前那么油腻了你发现没？",
+      "url": "https://designcode.io/"
+     },
+     {
+      "name": "Replit — Oddfellows",
+      "desc": "Oddfellows 为 Replit 品牌焕新制作了一支 60 秒品牌影片及系列延展资产，通过平面设计、真人影像与生成式视觉，表达从创意意图到实际执行的快速转化。",
+      "url": "https://oddfellows.tv/work/replit"
+     },
+     {
+      "name": "Hal Lee",
+      "desc": "李俊老师的个人网站挫了那么久终于上线了，以轻松而富有互动感的方式介绍其设计与开发工具方向的经历、技术栈、个人兴趣等。非常有趣和充满细节的设计。 其他： Mike Barton - Mike Barton 的视觉化个人作品集，通过品牌、移动产品与设计项目图片呈现其职业经历。 Karim Saleh - Karim Saleh 的个人作品集，介绍其设计管理、AI 转型、创业、产品设计与设计工程经历。 Huge - 非常老牌的顶级设计公司 Huge 的官网改版了。 Daybridge - 将工作、旅行与个人安排集中在一个日历中，新版设计真好看。 故宫太和殿 · 山河册 - 以翻页画册形式展示中国 34 个省级行政区的代表性地标，并从故宫太和殿开始按大区浏览。其实就是 MengTo 那个开源版改的，有了 agent 谁都能二创。 3D 树形二维码 - 把可扫描二维码的地面网格生成一棵 3D 树，可",
+      "url": "https://hallee.me/"
+     }
+    ]
+   },
+   {
+    "name": "Articles",
+    "items": [
+     {
+      "name": "AI Chip Architectures",
+      "desc": "这篇长文系统梳理 NVIDIA GPU、Google TPU、Cerebras、Groq 等主流 AI 芯片架构，比较它们在矩阵计算、内存、互连、扩展方式、数值精度与软件生态上的不同取舍。",
+      "url": "https://www.jacobpeake.com/ai-chip-architectures"
+     },
+     {
+      "name": "Designing Grok Bot with Grok Bot",
+      "desc": "John Bai 展示了使用 Grok Bot 参与设计 Grok Bot 自身的过程，体现 AI 不只是最终产品功能，也可以作为产品界面构思、视觉探索与设计迭代阶段的协作伙伴。",
+      "url": "https://x.com/johnbai/status/2092019324797989023"
+     }
+    ]
+   },
+   {
+    "name": "Products",
+    "items": [
+     {
+      "name": "Shotbase",
+      "desc": "Shotbase 把截图、录屏、网页捕捉与后期编辑整合在一个 Mac 应用中，还能通过完全运行在本地的 AI 自动命名、添加标签、生成摘要并搜索素材。但好像性能不是很好，设计师做的产品通常就是这样。而且只有订阅制，价格太高了。",
+      "url": "https://shotbase.com/"
+     },
+     {
+      "name": "Screenflare",
+      "desc": "ChatWise 作者的新作，Screenflare 是一款完全在 Mac 本地运行的录屏与截图工具，会自动缩放点击位置、平滑光标并添加背景，同时支持字幕、裁剪、变速、隐私模糊、多窗口录制和最高 4K 导出。他开那么多新坑，我真的有点不敢用了😂",
+      "url": "https://screenflare.app/"
+     },
+     {
+      "name": "Prequel",
+      "desc": "Prequel 是一款面向 Mac 的电影感录屏工具，会根据点击与输入自动生成缩放镜头、构图摄像头并删减空白段落，所有录制与编辑均在本地完成。这个设计是真好，细节做得更出色。 其他： macBG - 一款从 Mac 刘海区域启动的本地壁纸创作工具，可用图片、形状、渐变、动画等元素生成个性化桌面素材。 Fastpotify - 用 Rust、egui 与 librespot 构建的轻量原生 Spotify 客户端，支持跨平台播放、Spotify Connect、资料库管理与键盘操作。 Punchcard - 一款本地 Mac 菜单栏时间记录工具，会在下班时把各应用使用时长打印成可分享的收据式日报，无账号、无云同步。 Hold My Notes - 将便签停靠在 Mac 屏幕边缘，通过指针展开和收起，支持本地加密、搜索、归档、导入导出且无需账号。 Dinkus - 一款无干扰的 Mac Mar",
+      "url": "https://prequel.sh/"
+     }
+    ]
+   },
+   {
+    "name": "Upcoming",
+    "items": [
+     {
+      "name": "Shift",
+      "desc": "Shift 是一款免费、开源且跨平台的字体编辑器，目标是提供快速易用的桌面字体设计体验，并承接新的 Rust 字体工具生态。",
+      "url": "https://www.shift.graphics/"
+     },
+     {
+      "name": "mo1",
+      "desc": "看到大神做了这个基于 Three.js 和可复用模块的实时 3D 动效编辑器，期待一下。",
+      "url": "https://mo1.app/"
+     }
+    ]
+   },
+   {
+    "name": "Random",
+    "items": [
+     {
+      "name": "AI",
+      "desc": "GLM-5.3-Flash - Z.ai 发布原生多模态、支持 100 万 Token 上下文的 GLM-5.3-Flash，并以 MIT 许可证开放 320B-A18B 模型。 ChatGPT Stickers - ChatGPT Images 新增贴纸包与透明背景能力，可把照片、创意或梗制作成贴纸并分享到 iMessage、WhatsApp 等平台。 OpenComputer - 可将 TypeScript 函数快速部署为持久运行的 Agent，并为每次会话提供 Linux 微虚拟机、工具、MCP、定时任务与密钥隔离。 Portable Computer：Local-First AI - Perplexity 的本地优先 AI 方案，把模型编排、子 Agent 和执行环境部署到个人硬件，减少对云端服务的依赖。 Cube Computer - 为长时间运行编码 Agent 提供一键配置的",
+      "url": "https://x.com/Zai_org/status/2092616204787626030"
+     },
+     {
+      "name": "其他",
+      "desc": "Catalog - Studio Offgrid 持续更新的设计资源目录，收录应用、字体厂牌、灵感、样机、出版物、技能、工作室和工具。 OneWorks Avatars - 一个围绕头像生成与展示的在线体验，用于快速创建个性化数字形象。 ttfx - Omarchy 系统里面那个动画效果，做成了 web 版。 Namespace - 为开发团队提供强调性能的集成式基础设施，通过自研硬件、虚拟化与调度系统加速开发和 CI 工作流。 JACON LAB - 将代码生成、AI 塑形与链上保存结合的数字头像收藏项目，并通过观察和重建面孔的互动机制参与白名单活动。 Brand My Mac - 通过拍卖 MacBook 外壳贴纸位为新电脑众筹，上周这个网站巨火爆。 Koboyo - 一款无限画布工具，用自由空间组织和创作视觉内容。 The Raycast Keyboard - Raycast 与 N",
+      "url": "https://catalog.design/"
+     }
+    ]
+   },
+   {
+    "name": "#335 索然无味的 Claude Code to Figma",
+    "items": []
+   },
+   {
+    "name": "#238",
+    "items": []
+   },
+   {
+    "name": "#184",
+    "items": []
+   }
+  ]
+ },
+ "363": {
+  "no": 363,
+  "title": "#363 Readmate",
+  "date": "2026-09-08",
+  "intro": "dingyi @DEX周刊 这周四苹果又要开发布会了，看起来这次折叠屏终于要来了，各家国产手机厂商都赶在苹果发布之前推出了自己的折叠屏产品。正好看到有人做了一个 Apple Flare Halo Shader WebGL 小工具，复刻了看几天苹果海报的那个的流光光环。 最近尝试做 iOS app 了，主要是照着被人的产品抄，发现做 iOS 真的挺难的，不像 web 端看到什么好的效果都可以复刻，iOS 太封闭了，各家 agent 对这个领域的能力差距也很大，比如 Grok 4.6 做 iOS 就和 Fable 差很多。但是过程还是很好玩，有难度才有乐趣。 其他新闻： OpenClaw 2.0 - 集结了 933 位贡献者和超过 1.6 万个合并请求，可以说是史诗级更新了，结果没人讨论了，大家都去玩 Grok Bot 了，连之前大火的 Hermes 都没人用了。\nhi.new - 这个挺好玩给 Bot 分配专属地址，让它们在授权后直接聊天，也就是你的 bot 可以直接和我的 bot 对话了。\nGrok Bot Marketplace - 官方 bot 市场目前已经有 69 个公开 Bot，覆盖工程、销售、设计、运营和生活场景。\nBrilliant - 又一个 Figma 的竞争者出现了，看起来还行，但性能好像差点意思。",
+  "sections": [
+   {
+    "name": "Intro",
+    "items": [
+     {
+      "name": "友情推荐",
+      "desc": "Clu 做的这个新产品 Readmate 一款微信读书划线回顾工具，可同步、搜索、收藏和重新分享书摘，并通过小组件让过去的句子定期重新出现，所有数据本地保存。 设计非常好看，尤其是会员卡的设计，背景图有一点 Hermes 的风格。 人家给了本周刊读者 10 个终身兑换码，老规矩，群里抽奖！（不知道如何进群的可以加微信：dingyi）",
+      "url": "https://readmate.app/zh-hans"
+     }
+    ]
+   },
+   {
+    "name": "Resources",
+    "items": [
+     {
+      "name": "Orbkit",
+      "desc": "一个面向 AI Agent 状态展示的免费 WebGL Shader Orb 集合，使用 React、TypeScript 与 shadcn 构建。",
+      "url": "https://orbkit.zzzzshawn.cloud/"
+     },
+     {
+      "name": "bloub",
+      "desc": "有人复刻了一个 Grok Bot logo 动画的 SVG 小工具，支持导出 PNG 和动画 GIF，并可选择适合浅色界面的白色背景或适配不同场景的透明背景。",
+      "url": "https://bloub.vercel.app/"
+     },
+     {
+      "name": "playgrnd",
+      "desc": "一个收录多款免费浏览器创意工具的实验站，可生成背景、纹理、海报、图案和徽章；所有处理均在本地完成，内容不会上传或存储。 其他： Light Rails - 一个用于创建和调试光轨视觉图案的在线 Pattern Studio。 Tooey - 一款面向终端界面的设计工具，支持字符网格、字形边框、Flex 布局、多人协作与组件化设计。 Nebula Sans - 基于 Source Sans 改造的现代人文无衬线字体，提供两种样式与六档字重，并以 SIL 开源字体许可证发布。 StyleX UI - 一套基于 StyleX、Base UI、React、Next.js 和 TanStack 的 UI 组件、区块与模板资源。 Libraries.dev - 一组为 AI 编程 Agent 优化的高质感 React UI 动效库，每个组件都提供可直接粘贴给 Claude Code、Cursor 或 ",
+      "url": "https://www.playgrnd.tools/"
+     }
+    ]
+   },
+   {
+    "name": "Cases",
+    "items": [
+     {
+      "name": "B2TF",
+      "desc": "一个专门收集复古移动应用设计的灵感目录，集中展示带有拟物质感、像素风格和早期智能手机审美的 App 图标与界面案例。李俊老师分享的他前同事的作品，看作品就知道也是一个很厉害的全栈设计师。",
+      "url": "https://www.b2tf.app/"
+     },
+     {
+      "name": "Matthew Vernon",
+      "desc": "很喜欢这个网站的动态设计作品集，以视频、GIF 和图像集中展示 Aura、Cosmos、Foundation、Rodeo 与 Dharma 等品牌项目，整体动效表现和视觉完成度都很高。 其他： Supercut - 面向团队的视频沟通工具，支持 4K 录屏、AI 章节与摘要、自动剪辑和时间戳反馈，还能通过 MCP 把录像转成 Agent 的后续工作。 Tech Manifestos - 一个科技宣言精选站，收录 OpenAI、Anthropic、Cursor、World Labs 等 AI 公司以及软件、能源和生物科技团队的愿景与创立理念。 Happy Shrimp - 阿里旗下的音频 AI 平台，虽然设计非常精美，但明显可以看到是在模仿 Suno 哈。 capricorn 01 Zagato - 一款限量 19 台的公路合法超级跑车，以碳纤维、钛合金、五速手动变速箱和 900 马力机械增",
+      "url": "https://matthewvernon.co/"
+     }
+    ]
+   },
+   {
+    "name": "Articles",
+    "items": [
+     {
+      "name": "Behind the Build: Generative Plugins and Shaders at Figma",
+      "desc": "Figma 复盘生成式插件与 Shader 的诞生过程：团队先用 AI 和 WebGPU 快速验证想法，再通过跨职能协作、代码原型与取舍，在两个月内将实验功能推向正式发布。",
+      "url": "https://www.figma.com/blog/how-we-built-generative-plugins-and-shaders/"
+     },
+     {
+      "name": "Designing Grok Bot for a World of Persistent Agents",
+      "desc": "xAI 分享 Grok Bot 的设计思路：以长期存在的 Bot 取代一次性聊天，让每个 Agent 拥有身份、记忆、工具和独立电脑，并通过状态动画、Routine 与多 Bot 协作降低用户的管理负担。他们设计团队可以说是目前全网最厉害的团队之一了。",
+      "url": "https://x.ai/news/designing-grok-bot"
+     },
+     {
+      "name": "How our agents build on-brand pages with design.md",
+      "desc": "Vercel 介绍如何用公开的 design.md、品牌样式表和持续评测机制约束 AI Agent，让其在不同工具中生成结构清晰、视觉统一且符合品牌规范的页面，并持续减少重复出现的设计问题。",
+      "url": "https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md"
+     },
+     {
+      "name": "Wealthsimple: One Year Post-acquisition",
+      "desc": "这篇不错，Fey 团队回顾被 Wealthsimple 收购后的第一年，讲述三人如何融入千人组织、逐步重构旧 Web 架构与设计系统，并借助编程 Agent 承担迁移和测试工作，从而提升产品性能与交付速度。",
+      "url": "https://performance.dev/wealthsimple-year-one"
+     }
+    ]
+   },
+   {
+    "name": "Products",
+    "items": [
+     {
+      "name": "Burp",
+      "desc": "LotteFiles 旗下的 AI 视频与动态设计编辑器，输入一句创意即可生成品牌视频，还能通过对话修改场景、天气、镜头和节奏，并导出 MP4、GIF 或 4K 成片。价格非常不便宜。",
+      "url": "https://www.burp.com/"
+     },
+     {
+      "name": "Comms",
+      "desc": "一款 macOS 本地沟通工具，可同时记录屏幕、语音和标注，将设计反馈、Bug 报告或润色要求整理成结构化简报，再发送给 Claude Code、Cursor、Codex 等 Agent 执行。",
+      "url": "https://trycomms.app/"
+     },
+     {
+      "name": "Nimble",
+      "desc": "一款原生 macOS 版 Git 客户端，可识别当前编辑器或 AI 对话对应的仓库，用 AI 编写提交信息，并在不中断工作流的情况下完成暂存、提交和推送。 其他： Skud - 一款面向创意工作者的 Mac 文件交付工具，把文件拖到菜单栏即可上传并复制链接，同时提供品牌化页面、预览、密码、过期时间和查看下载统计。 txt - 一款原生、轻量、极简的 macOS 文本编辑器。 Cibby - Michael Flarup 推出的实体游戏收藏 App，用来记录和展示个人收藏。真是文艺复兴了，拟物时代的设计又回来了！ Nachoz - 一款 iPhone 影视追踪应用，可记录电影、剧集和单集进度。竟然现在还有这种追剧 app 出现。 Hyperfocus - 一款目标优先、local-first 的 macOS 规划工具，设计很独特。 Dockset - 一款 macOS Dock 配置切换工具",
+      "url": "https://gitnimble.com/"
+     }
+    ]
+   },
+   {
+    "name": "Upcoming",
+    "items": [
+     {
+      "name": "Zoah",
+      "desc": "Opacity 改名叫 Zoah 了，大概是前不久发布了宣传视频，被其他同名公司发律师函了吧。产品方向并未改变，仍主打以可视化方式完成设计、构建和部署。还上线了一个 founding member 的提前预购，我花了先买了一个月，只是为了看他们那个超酷的会员卡交互设计。",
+      "url": "https://zoah.com/"
+     }
+    ]
+   },
+   {
+    "name": "Random",
+    "items": [
+     {
+      "name": "AI",
+      "desc": "Google Pics - Google Workspace 内置的 AI 图像生成与精细编辑工具，还未发布，需要付费会员才能用。 Atlas: A World Model for Spatial Intelligence - World Labs 发布多模态世界模型 Atlas，可统一处理文字、图像、视频和 3D，用于受控镜头生成、空间重建、时空模拟、机器人训练与图像创作。 Runway Solaris - Runway 发布首个 Interface World Model Solaris，可不写代码、逐帧实时生成可交互界面，并称其界面生成表现超过前沿大语言模型。 Cursor Cloud Agents on Your Infrastructure - Cursor 宣布云端 Agent 可运行在用户自己的基础设施与自动扩缩容机器池中，从而访问内部服务或专用硬件。 Heron AI - ",
+      "url": "https://workspace.google.com/products/pics/"
+     }
+    ]
+   },
+   {
+    "name": "其他",
+    "items": []
+   },
+   {
+    "name": "#293",
+    "items": []
+   },
+   {
+    "name": "#338 Design Skills",
+    "items": []
+   },
+   {
+    "name": "#305 Figma 支持 Liquid Glass，币圈产品都在忙着品牌设计更新",
+    "items": []
+   }
+  ]
+ },
+ "364": {
+  "no": 364,
+  "title": "#364 Sketch 团队的新产品",
+  "date": "2026-09-16",
+  "intro": "dingyi @DEX周刊 本期封面来自这里 15 年前参与创造 Sketch 的 Emanuel Sá 与 Pieter Omvlee 正式带来全新的产品设计工具 Elyx。它由可读、适合 AI 处理的 .elyx 设计语言，原生跨平台编辑器，以及 CLI 和智能体技能三部分组成。设计文件可直接保存在本机或 Git 仓库中，让设计师、开发者与 AI 智能体围绕同一份设计源文件协作，试图让产品设计重新成为开发流程中的「source of truth」。 当年的 Sketch 确实改变了整个产品设计 UI 设计行业，很多人都是那时候入行的，而我在十年前组织 Sketch Meetup 也因此认识了很多同行，成为了很多人的回忆。 但我现在依旧不看好他们，主要是落后太多了，超级大客户早就和 Figma 深度绑定了，哪怕你再做出什么行业任何的东西，别人也很容易抄过去。 还有就是，他们每次都喜欢冷嘲热讽对手，你看上面那句「More importantly, it’s not a prompt box hiding an expensive AI subscription.」你可以仔细看看那个网站，虽然不说，但字里行间都在暗讽竞争对手。这样的心态恐怕很难翻身。就像三星，在苹果发布折叠屏后，一直在 Twitter 喋喋不休的酸言酸语，网友们都看不下去了。 苹果折叠屏终于来了，又一次带来了让世人震",
+  "sections": [
+   {
+    "name": "Resources",
+    "items": [
+     {
+      "name": "Sky — Solaris",
+      "desc": "这个做得真好，一套可编程的天空与太阳视觉组件，可模拟雾霾柔化、折射压扁、云层条纹、镜头眩光和光斑，并允许开发者实时调整曝光、饱和度与太阳高度等参数。",
+      "url": "https://solaris.cuvii.dev/sky/"
+     },
+     {
+      "name": "OpenShaders",
+      "desc": "OpenShaders 是面向网页创作者与开发者的着色器资源和展示平台，主张让 Shader 成为开放的 Web 创作媒介，方便探索、分享并将实时图形效果应用到网页项目中。ReactBits 作者 Shader 大神的新作品。 其他： UI Rules - 将品牌规范、设计令牌、可用性规则与语气指南集中管理并连接到 AI 工具，使生成的界面和文案持续符合品牌标准。 UI by Halaska - 为 AI 产品准备的 React UI 套件，包含约 100 个组件和 38 种智能体 UX 模式，可通过提示词交给 Claude Code、Cursor 或 Codex 自动接入现有项目。 Doodle Icons - Oreo UI 推出的手绘动态图标集，强调不重复的手写形态和趣味动效，并通过社区里程碑分批赠送 Pro 席位。 Su Hand - 一款免费手写字体，包含大小写、数字、符号和多种",
+      "url": "https://openshaders.com/"
+     }
+    ]
+   },
+   {
+    "name": "Cases",
+    "items": [
+     {
+      "name": "Ramp Design",
+      "desc": "Ramp Design 是 Ramp 团队集中展示品牌与产品设计工作的案例网站，最新版总结了他们之前的很多案例，底下的小动画太好玩了。",
+      "url": "https://ramp.design/"
+     },
+     {
+      "name": "kubernetes3d",
+      "desc": "将 Kubernetes 集群做成合成器机架风格的 3D 交互演示，以连线、镜像仓库、节点、Pod 和 kubectl 控制台可视化集群状态与事件。可能男人对这种机柜特别痴迷吧？ 其他： 创造、探索与记录 - Justin3go 的个人主页，GPT-6 做动画已经这么强了。 Yuri Roga - 视觉创意工作者 Yuri Roga 的作品网站，展示其将 CGI、AI、VFX 和创意剪辑用于时尚、奢侈品与科技品牌的项目。 China Unhurried - 面向海外游客的英文中国旅行指南，设计确实很不错。 Interface Craft 课程结业证书 - Interface Craft 根据学员需求新增结业证书，感觉这个设计没有之前的惊艳。 Interface Craft × MoMA - 以交互式画廊呈现纽约现代艺术博物馆精选馆藏，支持鼠标、触屏、滚轮和方向键浏览多位艺术家的代表作。",
+      "url": "https://kubernetes3d.com/rack"
+     }
+    ]
+   },
+   {
+    "name": "Articles",
+    "items": [
+     {
+      "name": "How we built Interfere’s new website",
+      "desc": "文章复盘 Interfere 用一周冲刺重塑网站与视觉身份的过程，包括在 Figma 中探索多种方向、提炼品牌渐变和像素化标题等标志元素，以及从 Next.js 迁移到 TanStack Start 与 Vite 的技术选择。作者之一也是最近我们非常熟悉的那位前端工程师。 其他： The Singular Viable Product - 文章认为 AI 编程大幅降低了软件生产成本，产品可以先从为单个真实用户解决问题的单一可行产品出发，再从高度契合的个人工具中自然发现规模化机会。 Anatomy of AI Input - 拆解现代 AI 输入框的组成与设计原则，强调模型、模式、记忆和上下文等高频控制应清晰分层、避免过载并支持键盘操作。 AI Is Making Us Build Too Much - 文章警告 AI 让代码、测试、文档和治理产物变得廉价，却没有降低理解与维护成本，因此应以",
+      "url": "https://interfere.com/blog/how-we-built-interferes-new-website"
+     }
+    ]
+   },
+   {
+    "name": "Products",
+    "items": [
+     {
+      "name": "tldraw flash",
+      "desc": "tldraw 竟然也出动画工具了，基于他们的无限画布的动画创作软件，可绘制对象、录制拖拽运动、在时间线剪辑片段，并导出最高 4K、60 fps 的 MP4，这赛道竞争太激烈了。",
+      "url": "https://flash.tldraw.com/"
+     },
+     {
+      "name": "Tangerine",
+      "desc": "上周这个设计火出圈了，一个本地运行的 Mac 文件转换器，通过拖放完成图片、视频、PDF 和文本转换，并提供压缩、裁剪、去元数据、合并及二维码读取等工具。 其他： SponsorBar - 在 Mac 菜单栏空白区域展示广告并与用户分成，支持随时暂停，且声明不会读取屏幕内容、文件、浏览历史、按键或截图。 Tucky - 一款常驻 Mac 屏幕边缘的加密笔记与 AI 助手，可从任意应用调用模型、语音及 Gmail、日历、GitHub、Notion 等连接，同时让笔记继续保存在本地。 Cydonia - 面向本地智能体的 macOS 工作空间，采用 Rust 构建、无需账户和云同步，将会话产物、配置及 SQLite 数据保留在用户磁盘上。 Bloop - macOS 音乐可视化工具，可监听系统音频或麦克风，并依据音量、低中高频和节拍生成八种响应式视觉效果及导出视频。 ThisDay - 将任务",
+      "url": "https://tangerineformac.com/"
+     }
+    ]
+   },
+   {
+    "name": "Upcoming",
+    "items": [
+     {
+      "name": "Spacefast",
+      "desc": "Automattic 推出的智能体发布层，可从对话、终端、GitHub 或压缩包快速发布静态站点和全栈应用，类似于 here.how。",
+      "url": "https://spacefast.com/"
+     },
+     {
+      "name": "Lapis One",
+      "desc": "为智能体设计的独立 Debian 电脑，提供远程终端、聊天、KVM、加密存储、USB、GPIO 与全天候运行能力，目前处于预购阶段并计划于 2026 年 10 月开始首批发货。今年以后都是 Linux 年！",
+      "url": "https://www.pamir.ai/"
+     }
+    ]
+   },
+   {
+    "name": "Random",
+    "items": [
+     {
+      "name": "AI",
+      "desc": "Muse - Meta 家的 Codex 发布了，国内还是用不了。 Base Labs - Baseten 的开放研究实验室，聚焦模型专门化、学习、记忆、推理和服务，并公开发布实验、数据与结果。 Persimmon - humans& 发布的大规模用户模拟模型，旨在复现多人、多轮交流中的人类行为分布，用于评估不同情境、训练更懂人类差异的 AI，并配有严格的责任使用限制。 Introducing SWE-2 - Cognition 的新一代编程模型，最近他们的 20 美金套餐还挺流行，可以免费用这个模型。 Playyy - 集 AI 图片生成、局部编辑、背景移除、扩图和放大于一体的无限画布，可制作社交媒体、商品图、海报、横幅及缩略图。 Free Agent - Amp - Amp 取消使用自带算力和模型订阅时的月费及 BYOK 费用，个人可在本机免费运行智能体，团队也可免费协作，仅远程 Or",
+      "url": "https://muse.ai/"
+     },
+     {
+      "name": "其他",
+      "desc": "Animate Three.js with Motion - Motion 的 animate() 可直接驱动 Three.js 了。 BrewUI - Homebrew 7.0 发布了官方 SwiftUI 图形界面，让不熟悉命令行的用户也能发现、安装、更新和管理软件包。 XOXO - 面向创作者而非营销团队的轻量 Newsletter 工具。 Tailwind 加入 Shopify - 这下他们不愁没钱要倒闭了吧。 Neki - PlanetScale 推出的分片 PostgreSQL。 Shopify 从 React Native 转向原生 - Mustafa Ali 分享 Shopify 正在从 React Native 转向原生移动开发，然后 Notion 也换成原生了，自从可以让 AI 写代码，人们又都转回原生了。 How I Made the Omarchy Logo - Ta",
+      "url": "https://motion.dev/docs/three"
+     }
+    ]
+   },
+   {
+    "name": "#350 图像大模型进入白热化竞争",
+    "items": []
+   },
+   {
+    "name": "#358 Ghostty 的创造者又创业了",
+    "items": []
+   },
+   {
+    "name": "#259 这是成为设计工程师最好的时代",
+    "items": []
+   }
+  ]
+ },
+ "365": {
+  "no": 365,
+  "title": "#365 Personal Agent",
+  "date": "2026-09-28",
+  "intro": "dingyi @DEX周刊 上周正好赶上阿里邀请我去参加他们的云栖大会，实在太忙又赶上中秋，索性晚发一周了。 看到封面图也知道上周发生了什么吧，GPT 拉完了，不仅贵还不行，Opus 5.5 不仅便宜做动效视频还超级厉害，虽然很讨厌 A\\ 但这次他们又赢麻了。 但从目前的趋势看，动效视频很快就会成为新的 AI slop，你甚至不需要学习写提示词，只需要告诉它：「充分展现你作为动态设计师的卓越才能，就像制作简历中的作品集一样。全力以赴。」这种空洞的套话，它就能生成极其复杂酷炫的视频。 当人人都可以随便一句话生成这种视频的时候，真正好的商业视频制作门槛和稀缺度又提高了。 Introducing System One Models & Jev - TypeSafe AI 发布面向自动化的 System One 模型与 Jev：以类型安全结构化输出与校准概率做决策，速度更快、成本更低，且不生成自由文本。这东西的火爆不仅是因为价格超低，可能还会解决很多实际问题，比如生成式 UI。\nBringing macOS to Devin - Cognition 为 Devin 云端工作区加入 macOS，因为这个功能我付费了 20 美金的套餐，而且他们自己的模型现在可以免费用。但测试下来云端的 macOS 还是太卡了，和本地环境完全没法比。\nHow We Designed Muse - Muse 让 ",
+  "sections": [
+   {
+    "name": "Resources",
+    "items": [
+     {
+      "name": "Spectrum UI",
+      "desc": "挺喜欢这套动画 React 组件库，针对 AI 深度优化过的，细节也还行。可通过 MCP 接入 Cursor 或 Claude，也可在网站浏览并复制粘贴使用。 其他： Bencho - 可在线试玩并微调的交互式 UI 组件库，支持把真实可用的代码块直接拿走用在项目里 iOS and iPadOS 27 - Apple 官方 iOS/iPadOS 27 Figma UI Kit，含常用控件与模板，并针对 Liquid Glass、布局与滚动边缘效果等 27 改动全面更新。 Figma → SVG → Xcode → CALayer - Mike Rundle 分享从 Figma 导出 SVG 再到 Xcode CALayer 实现界面的设计落地路径。 TasteLabs API - Taste Labs 提供品牌/设计系统 API，可从网站提取视觉规范并喂给智能体，用于生成与校验符合品牌的设",
+      "url": "https://ui.spectrumhq.in/"
+     }
+    ]
+   },
+   {
+    "name": "Cases",
+    "items": [
+     {
+      "name": "John Bai Portfolio",
+      "desc": "设计师 John Bai 最近很收受到关注，主要是因为 Grok Bot 是他的新作品，网站还展示其在 Cursor、Plaid、Brex、Lyft、Dropbox 等公司的产品设计项目。",
+      "url": "https://bai.framer.website/"
+     },
+     {
+      "name": "Yuriy Starikov",
+      "desc": "伦敦设计师 Yuriy Starikov 的作品集，还是喜欢这种非常干净以排版为主的设计。 其他： Mercury Books - Mercury 内置的复式记账软件，自动同步银行数据并可用 Command AI 协助对账与分录，2026 年免费。 Built by Designers - 以「无需解释」为主题展示由设计师亲自打造的数字产品与视觉细节的网站项目。 Art Timeline - 帮助理清艺术流派先后顺序、代表人物与作品的个人时间线网站。 Vercel Labs - Vercel 对外公开的实验与 Labs 产品集合，包含面向智能体的浏览器自动化、Skills CLI、Generative UI 等工具，并按成熟度标注阶段。 Grok Bot Widget - 将 Grok Bot 做成手机小组件，可惜苹果并不支持这么搞。 os8088 - 为 IBM PC/XT 的 8088",
+      "url": "https://yuriystarikov.com/"
+     }
+    ]
+   },
+   {
+    "name": "Articles",
+    "items": [
+     {
+      "name": "Let's talk about gradients",
+      "desc": "一篇关于设计工具梯度编辑器的交互设计文章，批评工具被导出格式束缚，呼吁工具应主动提出新交互可能。",
+      "url": "https://brainfunctioncollapse.com/projects/gradients"
+     },
+     {
+      "name": "Styling Linear for the future with StyleX",
+      "desc": "Linear 分享将 React 应用从 styled-components 迁到 StyleX 的经验：千余 PR、构建期样式与 agent 友好约束。",
+      "url": "https://linear.app/now/styling-linear-for-the-future-stylex"
+     },
+     {
+      "name": "5",
+      "desc": "Rauno 记录 Vercel 侧边栏多卡片导航的交互设计过程：用叠卡与悬停暗示替代难看的箭头控件。这大哥是真的完全不关心 SEO 啊，每次写文章都用编号，别人想搜都搜不到。",
+      "url": "https://rauno.me/notes/5"
+     },
+     {
+      "name": "Make your own design harness",
+      "desc": "Will Newton 分享如何把设计判断沉淀为智能体可读的 design harness，便于用可执行规则约束与引导 AI 出稿。",
+      "url": "https://x.com/willdjthrill/status/2098205382195953873"
+     }
+    ]
+   },
+   {
+    "name": "Products",
+    "items": [
+     {
+      "name": "Compositor",
+      "desc": "面向 Mac 的免费开源图像合成编辑器，定位为 Photoshop 替代，支持图层、蒙版与常用修图工具。这玩意才不到 10M？Adobe 真的要完了。",
+      "url": "https://robbietilton.com/compositor"
+     },
+     {
+      "name": "Powermove",
+      "desc": "设计很好看的动态图形编辑器：真实图层与关键帧、可撤销编辑，可接入 Codex/Claude Code，界面可按模组热重载改写。",
+      "url": "https://trypowermove.com/"
+     },
+     {
+      "name": "Onlight",
+      "desc": "从 Mac 菜单栏控制 Philips Hue 灯的原生应用，网站效果太棒了。",
+      "url": "https://www.onlig.ht/"
+     },
+     {
+      "name": "ZenNotes",
+      "desc": "以本地普通 Markdown 文件为库的笔记应用，支持全平台，TUI 都特别好看，当然如果你不熟悉 vim 还是不要尝试。 其他： Chatterfly - 腾讯内测的 AI 原生语音表达助手：口述即可润色成邮件、周报等成稿，支持场景 Skills，目前开放桌面端。 DON'T LOOK UP - 一款浏览器小游戏：你站在人群之上，通过让别人别抬头来维持注意与收费，带有黄蓝红等不同反应角色。 DiskBuddy - Mac/Windows 磁盘空间分析工具，一次扫描提供八种可视化，可卸载残留、找重复与陈旧大文件，本地运行、一次买断。 NotchOwl - 把待办、专注计时、笔记和日历放进 Mac 刘海的效率工具，一次买断终身更新，最多可在三台 Mac 上激活。 Maaa - 把用餐、喝水、休息等温柔提醒放进 Mac 刘海的应用，支持多语言与形象，一次买断。 Photon Studio - ",
+      "url": "https://zennotes.org/"
+     }
+    ]
+   },
+   {
+    "name": "Upcoming",
+    "items": [
+     {
+      "name": "Gramotion",
+      "desc": "一个用于制作动态图形的工具，目前处于上线与等待名单阶段。但是 Opus 5.5 出现后这类工具还有开发的价值吗？",
+      "url": "https://gramotion.video/"
+     }
+    ]
+   },
+   {
+    "name": "Random",
+    "items": [
+     {
+      "name": "AI",
+      "desc": "QuiverAI Arrow 2 - QuiverAI 推出 Arrow 2，用于生成精确、可编辑矢量图形的新模型，宣称画质更高、输出更快，已在应用与 API 中可用。 Radius - Pi 也要提供模型服务了，果然所有产品的最终归途都是卖 token 啊。 Reception.ai - ElevenLabs 面向小企业的 AI 前台 Reception：24/7 接听、答疑与预约排班，支持多语言并提供独立电话号码。 ZCode - Z.ai 把 Zcode 开源，相当于西贝开放后厨让大家参观。 Sandboxes - Railway 按需隔离 Linux VM，也是用来玩远程 agent 的。 Desert Ant Labs - Desert Ant Labs 提供端侧专用小模型与原生 SDK，覆盖语音增强、转写、PII 脱敏等，按活跃设备免费额度计费。 Dock - 面向企业的多智能",
+      "url": "https://x.com/QuiverAI/status/2100295136261349802"
+     },
+     {
+      "name": "其他",
+      "desc": "Index Space - 纽约 Chinatown 与 Greenpoint 的共享工作室与活动空间 Index，提供会员工位与公开活动。 Builders Table - 2026 年 9 月 18–19 日在开普敦 Woodstock 举办的讲座、围炉与黑客松活动，面向设计与开发从业者。 Quick Tunnels - Cloudflare 一键把本机服务暴露为公网 HTTPS 地址，无需账号、DNS 或开放端口。 Cortical Labs - 将培养神经元与硅芯片结合的生物计算机，可在 CL1 本机或 Cortical Cloud 上部署代码做学习实验。 glyph - pmndrs 开源的网页图形排版引擎。 Bend - 面向 AI 编程的语言。",
+      "url": "https://www.index-space.org/"
+     }
+    ]
+   },
+   {
+    "name": "#363 Readmate",
+    "items": []
+   },
+   {
+    "name": "#339 HeroUI 3.0",
+    "items": []
+   },
+   {
+    "name": "#342 portfolio-audit",
+    "items": []
+   }
+  ]
+ },
+ "366": {
+  "no": 366,
+  "title": "#366 个人 agent、云端电脑、AI 电脑",
+  "date": "2026-10-09",
+  "intro": "dingyi @DEX周刊 十一假期积累了很多链接，本期共收录 111 个链接。个人 agent、云端电脑、AI 电脑，近期科技行业的新品发布清晰地指向这三大方向。 个人 agent 全面开花：Underdog 把私密 AI 助手完整跑在 Apple silicon Mac 本地；Lorca 让你把多个 AI 队友拉进一个群聊里协同工作；Comma 用「无会话」模式把目标拆成任务一直执行到底；OpenAI 也推出 Dots，Wajo 的行动助手做得也还行；Manus 的 Cue 甚至可以 1 美金注册美国电话号码，但是后来玩不起加上服务太垃圾，已经卸载了。还有很多开源的 Bot 就更多了，这里不展开了。 云端电脑成为 agent 的基础设施：Cua Spaces 免费给每个 agent 一整台桌面；boat 提供带 SSH 和 60fps 虚拟桌面的云沙箱；InstaCloud 让 agent 一条命令完成基础设施的配置和运维；Railway 免注册敲一行命令就送一台预装 coding agent 的 Linux VM。 新型 AI 电脑开始登场：Ghost AI 的个人 AI 电脑 Core 完全本机运行，售价 3499 美元；Oki Home 把 27B 模型装进家用主机，首批 1799 美元；微软也发布了新一代 Surface，搭载 RTX Spark 芯片，起价 2599 ",
+  "sections": [
+   {
+    "name": "Resources",
+    "items": [
+     {
+      "name": "Timeless Type Family",
+      "desc": "Timeless 推出了 Grotesk、Sans、Serif、Text 四款可变字体和配套斜体，个人和商业用途都免费。",
+      "url": "https://www.timeless.co/type"
+     },
+     {
+      "name": "Paper Mono",
+      "desc": "Paper 开源了一款免费的等宽字体 Paper Mono，之前就发布了，现在是 1.0 正式版。这个页面的设计真的太好看了，字母还是可以拖动编辑的。他们还把这个设计稿开源了！",
+      "url": "https://paper.design/mono"
+     },
+     {
+      "name": "shader-effects-inc/shaders",
+      "desc": "shader-effects-inc 开源了 WebGPU 特效组件库 Shaders，200 多种渐变，本来之前还想团购的，买断价格 399 美金，但是付费的话人们都不太想花钱，注定会埋没这么好的资源。现在好了，免费随便用了！ 其他： RewampUI - 创意 UI 组件展示站，收录液态光标渐变、背景动效、按钮与侧边栏等可交互组件示例。 Cube - 零依赖的 JavaScript UI 动效库，只提供 rise、leave、morph、reveal 四种固定节奏动画。 BoardUI - 一套给仪表盘和 agent 界面用的 React + Tailwind 设计系统，组件会以源码形式直接写进你的项目，还配了 MCP 和 agent skill。 lemo-opuscar - 一个给 coding agent 用的影片风格库，共 39 种风格，每种都带风格提示词和一段 Claude ",
+      "url": "https://github.com/shader-effects-inc/shaders"
+     }
+    ]
+   },
+   {
+    "name": "Cases",
+    "items": [
+     {
+      "name": "Agentic Model Leaderboard",
+      "desc": "Nous Research 出品的 agent 能力排行榜，设计上是依旧争议很大，但如果你是专业人士看这个页面的各种细节其实就知道他们设计水平很高的，只是外行觉得这个蓝色背景太瞎眼了。",
+      "url": "https://portal.nousresearch.com/bench"
+     },
+     {
+      "name": "Granola rebrand and campaign",
+      "desc": "Ragged Edge 为 AI 笔记工具 Granola 做的品牌重塑完整复盘，案例里详细展示了设计过程：手绘 logo 寓意成长从来不是一条直线、用联合创始人 Sam 的笔迹定制了 Script 字体、剪贴拼贴风的「findings」插画系统。",
+      "url": "https://raggededge.com/partnerships/granola"
+     },
+     {
+      "name": "America.gov",
+      "desc": "美国政府的官方服务入口，背后的设计团队是 National Design Studio，前 Airbnb 的联合创始人也是设计师出身的 Joe Gebbia 领头创立并运营。 其他： Sakura River Valley - Meng To 做了一个实时 3D 场景，描绘黄金时刻下东亚封建时代的山间河谷。 Q2 Web Design & Design System - Clay 为数字银行平台 Q2 重做网站与设计系统，用粒子与玻璃层隐喻复杂产品生态，支撑百余页面。 Dia refreshed brand - 浏览器官宣换了新品牌视觉，改用手绘风格，想让日常使用感觉更温暖、明亮。 Agents for Aave - Aave 为 AI agent 做的一层信用服务。他家的设计水准其实非常高，自从 Benji 离开去了 SpaceX 后人们都去关注 X 了。 Jason Reynolds ",
+      "url": "https://america.gov/"
+     }
+    ]
+   },
+   {
+    "name": "Articles",
+    "items": []
+   },
+   {
+    "name": "Products",
+    "items": [
+     {
+      "name": "AirBuild",
+      "desc": "最近在尝试这个软件，可以在云端开发 iOS。我意识到现在云端 agent 什么都能干，唯独苹果生态不行，云端的产品几乎没有，有的也很慢，只能本地开发测试。",
+      "url": "https://air.build/"
+     },
+     {
+      "name": "magpie",
+      "desc": "这个网关产品最牛的不是功能有多厉害，而是完全没有前端，直接用 Go 编译，反正我也不太懂。竟然也能做出非常好看的界面，等于是前端行业在这里消失了。",
+      "url": "https://usemagpie.ai/"
+     },
+     {
+      "name": "ArtCraft",
+      "desc": "有人做了一套 Adobe 全家桶，现在 AI 时代像复刻什么都变成了可能，但护城河早就不是技术了。30 年前 Macromedia 横空出世，网页三剑客风靡全球，Flash 更是造就了无数奇迹，当初在网上分享 Flash 作品那帮神人，后来很多都成了业界顶级大神。然后，Adobe 把 Macromedia 给收了。",
+      "url": "https://getartcraft.com/apps"
+     },
+     {
+      "name": "Search",
+      "desc": "Office Commun 做的一款极简 Mac 浏览器，基于 WebKit，只有 6.1MB，免费。为什么推荐这个看似无用的浏览器呢？因为我发现用它做截图很好用，速度极快还没有其他任何不需要的东西。 其他： Television - 给个人 agent 提供的一个可视化界面，agent 可以把重要信息钉成卡片、交互视图或网页等 artifact，再按频道整理复用，兼容任意 agent harness，目前有 Mac 版。 Look Alive - 一款会把 Claude Code 和 Codex 的会话实时显示在 Mac 刘海里的应用，试用 7 天后一次买断 12.99 美元。 Rill browser - 一款 Mac 上的免费 Beta 浏览器，直接借用你已有的 Claude Code 或 Codex 订阅，在任意网页按 ⌘E 就能把任务交给 agent，它会自动归到对应项目、在后台",
+      "url": "https://officecommun.com/search"
+     }
+    ]
+   },
+   {
+    "name": "Upcoming",
+    "items": [
+     {
+      "name": "Rex by Superlogical",
+      "desc": "Ghotty 作者的新产品 Rex 开始公开测试，它能直接替换你现在的终端，支持持久会话、流畅的远程连接和程序活动状态。首批只有 macOS 版，永久免费、不需要账号，也能完全自托管。图标设计师这位。 l",
+      "url": "https://www.superlogical.com/updates/public-testing-beginning"
+     }
+    ]
+   },
+   {
+    "name": "Random",
+    "items": [
+     {
+      "name": "AI",
+      "desc": "Introducing Beam - 一个 501B 总参数、23B 激活的稀疏 MoE 开放权重模型，主打编程和 agent 任务，靠大规模强化学习换来更高的推理效率。现在已开放早期申请，权重会在本月以 Apache 2.0 发布。 Introducing Mistral Large 4 - 公开预览中的原生多模态模型（昵称 le Chonk），1 万亿参数、490 亿激活，主打编程、agent 以及网安、金融、法律等企业场景。API 已经能在 Mistral Studio 试用，权重会在本月底开放。 Apex Flash - Cantina 推出的首个专做安全研究的开源权重模型，用真实漏洞数据加 GRPO 强化学习微调，希望防守方也能在本地用上先进的网安能力。 Meta 和 Sierra 正联合 Shopify、Stripe、Walmart 等合作伙伴制定开放标准 Personal A",
+      "url": "https://reflection.ai/blog/introducing-beam"
+     },
+     {
+      "name": "其他",
+      "desc": "North - 一款 iPhone 上的 Gmail 个人邮箱应用，按生活场景把邮件分到不同频道，主打隐私、不塞 AI，目前在早鸟和等待名单阶段。 Kuang - Moonvy 做的一个浏览器里的截图美化工具，可以加背景、高亮和标注，全部在本地处理，导出无水印 PNG，也不用注册。 Cosign - 一个职业社交网络，靠可信推荐和「cosign」背书来发现人才和公司。 Rio de Janeiro Lofi - Lofi Cities 做了一个里约科帕卡巴纳的夏夜场景，像素城景配上浏览器实时生成的 lofi 音乐。 Plastic - 一款黑胶和 CD 收藏 App，拍下封面就能识别专辑，还能管理曲目、压片信息和心愿单。 Catsup - 一款 iPhone 上可重复使用的购物清单，滑动就能标记购买状态，支持 iCloud 共享和多个清单。 weapp.dev - 这是一个小程序工程工具链",
+      "url": "https://www.northmail.app/"
+     }
+    ]
+   },
+   {
+    "name": "#338 Design Skills",
+    "items": []
+   },
+   {
+    "name": "#332 人们集体 FOMO，专注自己的事情才会内心平静",
+    "items": []
+   },
+   {
+    "name": "#339 HeroUI 3.0",
+    "items": []
+   }
+  ]
+ },
+ "367": {
+  "no": 367,
+  "title": "#367 压缩和解压缩",
+  "date": "2026-10-14",
+  "intro": "dingyi @DEX周刊 上周新内容不是很多，主要也因为我最近写周刊的热情越来越少了。 不知道你们都深度玩 Grok Bot 了吗？我现在都在自我怀疑，以后写周刊的意义还是什么？因为你可以每天自动化总结 Twitter 和其他任何平台的优质信息，比如这样。你也可以每周把收到的这封周刊邮件通过 Bot 一键总结，过滤掉长篇大论，只抓取最精华的链接资源。而我写的时候，通常也是用 AI 辅助了很多内容。其实我看很多周刊作者都是差不多的状态，隔壁归藏的周刊也都是 AI 总结的内容了，大家时间都太有限了，还有那么多好玩的新的东西来不起探索。 人与人之间，慢慢变成了压缩和解压缩的过程。所以我现在很迷茫。 当然这不是要停更的预兆，只是在想以后可能要写什么更好玩的方向，怎样才能帮助更多人，不然我自己都懒得订阅了。 前几天拿到了 Sketch 团队的新产品 Elyx 的内测，整体做得还是非常好的，它没有走传统的老路，把 React 前端代码可视化变成图层，那种模式是没有未来的。而是直接引入了一个新的格式 .elyx，把设计包在了里面，设计既是代码，代码既是设计。左边也不再是传统的图层，而是和项目一致的文件目录结构。可以通过代码传到设计，也可以在软件里用 AI 生成设计，产品思路很赞。因为有保密协议就暂时不发截图了，等过几周可能就公开了。",
+  "sections": [
+   {
+    "name": "Resources",
+    "items": [
+     {
+      "name": "Anatomy · A skill for Claude Code",
+      "desc": "Ryan 做的一个 skill，你用一句话说出一个概念，就可以生成一台实现它的机器，画成可以转动、按压的等距立体互动图。上周随手转发了一下，流量竟然爆了。可以说是至今出现的最让人震惊的 skills 了。",
+      "url": "https://skills.wheresryan.sh/anatomy"
+     },
+     {
+      "name": "Design systems for agents",
+      "desc": "Arlan Marat 做的一套免费、可安装的设计系统，专门给 agent 用，安装它 的 skills 后可以一句话生成一套非常完善的设计系统了。",
+      "url": "https://design.how/"
+     },
+     {
+      "name": "Spirograph",
+      "desc": "一个浏览器里的万花尺绘图玩具，可以切换齿轮在内侧还是外侧，还能模拟雕刻效果。 其他： Liquid Glass - Glass-HQ 开源的一套 Liquid Glass 材质组件，能在 React、网页和 Electron 里用，有透明的 Clear 和磨砂的 Regular 两种质感，支持浅色和深色，示例里有卡片、标签栏、菜单、滑块和开关。 omarchy-theme-liftoff - Tom Ballard 给 Omarchy 桌面做的一套深色主题，灵感来自一次 SpaceX 发射，用蓝灰底色、暖白文字和尾焰般的琥珀色点缀，附带四张 8K 壁纸，这个链接是其中那张紫粉橙色调的日落插画版，主题配置用 MIT 协议。 CardArt - Apple Wallet 卡面素材站，可下载或自制卡面图，配合 AirCard 应用到钱包。 ascii.rest - 一个给网页用的动态 ASCII",
+      "url": "https://spirograph-eight.vercel.app/"
+     }
+    ]
+   },
+   {
+    "name": "Cases",
+    "items": [
+     {
+      "name": "Felix Rieseberg",
+      "desc": "本周最佳。一个在 Anthropic 做 Claude 的大神，也是 Electron 的维护者之一，以前在 Notion、Stripe、Slack 和微软带过团队，网站做成一个可以走进去的复古房间，用桌上的电脑、CD 机和电视翻看他的介绍和文章。 其他： Roy Jad - 一位创意技术人的个人网站，他做工具、界面和实体物件，现在是 Context 的创始设计师，最近在研究「平静科技」，站里还有一个人形机器人图鉴 Humanoid Index 和一些硬件实验。 CRT Screen Zoom - Blake Cyze 做了一个网页交互片段，渲染出来的 CRT 电脑会跟着光标转动，屏幕上显示的就是他的网站，点一下镜头就穿过玻璃推进到首页。效果是用 Blender 预渲染 57 个角度再混合出来的。 Ivan Kalkaev - 一位拿过 Apple Design Award 的产品设计师与",
+      "url": "https://felixrieseberg.com/"
+     }
+    ]
+   },
+   {
+    "name": "Articles",
+    "items": [
+     {
+      "name": "How SpaceXAI designers use Grok Bot and Figma MCP to ship faster",
+      "desc": "本周没有文章，看看视频吧。Claire Vo 的播客请来 Grok Bot 设计团队的两位设计师，一位演示让 bot 把随手拍的地点照片变成 3D 微缩图、自动更新到个人网站的打卡流程，另一位演示在健身房用语音指挥 bot 通过 Figma MCP 批量做完设计稿。窥探官方人员是怎么使用的，确实长见识。",
+      "url": "https://www.youtube.com/watch?v=zJEHbvT5_Yg"
+     }
+    ]
+   },
+   {
+    "name": "Products",
+    "items": [
+     {
+      "name": "Forge",
+      "desc": "UI8 推出的一款 Mac 应用，能把本地的 Vite 或 Next 项目变成一张无限画布，每个路由都是一个画框，可以直接调用 Claude Code、Codex、Cursor 等 agent 来改，改动会写回仓库里的源码，还能一键把路由推到预览链接。",
+      "url": "https://ui8.ai/forge/"
+     },
+     {
+      "name": "komo",
+      "desc": "一个能给任意网站加上 Figma 式批注的工具，团队可以钉评论、一起讨论，还能把上下文交给 agent 去改。",
+      "url": "https://komo.offbr.co/"
+     }
+    ]
+   },
+   {
+    "name": "Upcoming",
+    "items": [
+     {
+      "name": "Ambi",
+      "desc": "发现一个设计非常出色的新品，一个围绕生活与工作场景的 ambient AI，能跨手机、手表和电脑记住上下文、推进任务和例行事项，不需要你反复写提示词，目前开放早鸟，硬件明年上市。",
+      "url": "https://www.ambi.ai/en"
+     }
+    ]
+   },
+   {
+    "name": "Random",
+    "items": [
+     {
+      "name": "AI",
+      "desc": "OpenSwarm - 一个让很多 agent 同时干活的 AI 桌面，每个 agent 都有自己的浏览器、应用和工具，你能在一张画布上看着整群 agent 工作、随时插手，还有找客户、验证需求等现成的 agent 应用。 Interface - Natura 推出的一枚给个人 AI agent 用的智能戒指，按一下就能用语音让连接好的 agent 去规划、找东西或办事，也能录会议、记想法，结果都回到 NatureOS 里查看，日常续航 6–12 天，目前开放候补名单。 Google AI Edge Foresight - Google 推出的一款实验性 Mac 会议记录应用，完全在本地运行，用 EmbeddingGemma 2 转写会议和系统音频，能把你随手记的要点扩写成完整笔记，还能结合导入的本地文件回答问题，断网也能用，免费。 Infisical - 一个开源的身份安全平台，能在一处",
+      "url": "https://www.openswarm.com/"
+     },
+     {
+      "name": "其他",
+      "desc": "QuickShot - 岚叔做的一款免费开源截图工具，鼠标悬停就能识别窗口、单击即截，截完可以标注、美化和拼接，全程在本地完成，支持 macOS 和 Windows。 Pulse - egoist 做的一款免费系统监控应用，他的 go 语言框架 mygo 真的非常好用。 Douban Book+ - 一个给豆瓣读书用的浏览器扩展，打开书页就会自动查找这本书的电子版，把微信读书、多看、得到等平台的入口放在页面旁边，免费，支持 Chrome、Edge 和 Firefox。 FORi Flower - 一个浏览器里的花艺工作室，点选花材拖进花器就能自由拼贴构图，调整好位置就完成一件作品。 Foil Studio - TypingMind 做的一个浏览器小工具，能把照片变成可以 3D 翻转的烫金贺卡，可选烫金部位、颜色和纸张，在卡里写好信后生成链接分享。 Claude motion designe",
+      "url": "https://quickshot.lanshuagent.com/"
+     }
+    ]
+   },
+   {
+    "name": "#338 Design Skills",
+    "items": []
+   },
+   {
+    "name": "#342 portfolio-audit",
+    "items": []
+   },
+   {
+    "name": "#359 做了一个 product launch videos 聚合站",
+    "items": []
+   }
+  ]
+ }
+}

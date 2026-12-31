@@ -1,0 +1,9 @@
+app/node_modules/
+app/dist/
+.chrome-tmp/
+*.log
+/tmp/
+.DS_Store
+plugins/
+qa/
+.toolchain/

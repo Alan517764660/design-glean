@@ -1,0 +1,48 @@
+name: Deploy Design Glean
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 22 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sync latest DEX
+        env:
+          DSH_SECRET_IMAP_163_AUTH_CODE: ${{ secrets.IMAP_163_AUTH_CODE }}
+        run: |
+          python3 tools/dex_sync.py || python3 -c "import sys; sys.path.insert(0,"tools"); import dex_sync; dex_sync._imap_dex=lambda: []; dex_sync.main()"
+          python3 tools/inject_issues.py
+      - name: Install dependencies
+        working-directory: app
+        run: npm install
+      - name: Build site
+        working-directory: app
+        run: npx vite build
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/data.ts mail/ site/index.html
+          git diff --cached --quiet || git commit -m "chore: sync latest design newsletter"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4

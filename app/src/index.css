@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: -apple-system, "SF Pro SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #0f0f0f;
+  --card: #ffffff;
+  --card-foreground: #0f0f0f;
+  --muted: #f6f7f9;
+  --muted-foreground: #5c6470;
+  --border: #e7e9ef;
+  --primary: #4d6bfe;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1ff;
+  --secondary-foreground: #2f45c4;
+  --accent: #73a3d2;
+  --accent-foreground: #0f0f0f;
+  --ring: #4d6bfe;
+  --ds-ink: #0b1220;
+  --ds-body: #3f4756;
+  --ds-faint-strong: #7b8595;
+  --ds-blue: #4d6bfe;
+  --ds-sky: #73a3d2;
+  --ds-paper: #f9fafb;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv01";
+}
+
+::selection {
+  background: #dbe3ff;
+  color: #0f0f0f;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #dfe3ec;
+  border-radius: 999px;
+  border: 3px solid #fff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cdd3e0;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(100deg, #0f0f0f 0%, #2f45c4 46%, #4d6bfe 72%, #73a3d2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hairline {
+  background-image: linear-gradient(90deg, transparent, #e7e9ef 20%, #e7e9ef 80%, transparent);
+  height: 1px;
+}
+
+.card-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px -14px rgba(15, 23, 42, 0.18);
+  border-color: #cfd8f7;
+}
+
+@keyframes ds-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+/* 月报等次级卡片的静态渐变细边（不占动画预算） */
+.static-gradient-border {
+  background: linear-gradient(135deg, #e6ecff 0%, #eef2ff 45%, #f2f5fb 100%);
+}
+
+/* 首屏呼吸点在「减少动态」下改成静态点 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ds-ping {
+    display: none !important;
+  }
+  /* 跑马灯不再滚动，改成可横向滑动 */
+  .marquee-static {
+    overflow-x: auto !important;
+  }
+  .marquee-static > div {
+    animation: none !important;
+  }
+}
