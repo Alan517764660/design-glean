@@ -680,7 +680,7 @@ export default function App() {
 
   const toggleDim = (dim: Dim, val: string) => {
     if (dim === "subcat") {
-      nav({ subcat: subcat === val ? "" : val, tag: [], cat: [] });
+      nav({ subcat: subcat === val ? "" : val });
       return;
     }
     const cur = { tag: fTags, cat: fCats, issue: fIssues, flag: fFlags }[dim];
@@ -691,7 +691,7 @@ export default function App() {
   };
 
   const resetFilters = () => {
-    nav({ tag: [], cat: [], iss: [], flag: [], dex: false, q: "", group: "all", subcat: "" });
+    nav({ tag: [], cat: [], iss: [], flag: [], dex: false, q: "" });
   };
 
   const activeCount =
@@ -1301,6 +1301,16 @@ export default function App() {
                           <X className="size-3" />
                         </button>
                       ))
+                    )}
+                    {subcat && (
+                      <button
+                        onClick={() => nav({ subcat: "" })}
+                        aria-label={`移除子类浏览范围：${subcat}`}
+                        className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#d7e0f5] bg-[#eef2ff] px-2.5 py-1 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                      >
+                        子类：{subcat}
+                        <X className="size-3" />
+                      </button>
                     )}
                     {dexOnly && (
                       <button
