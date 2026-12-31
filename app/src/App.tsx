@@ -1606,6 +1606,7 @@ export default function App() {
 
 function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
   const issue = issueById(id)!;
+  const publicUrl = issue.newsletter === "DEX 周刊" ? "https://quaily.com/dingyi/p/" + issue.no.replace(/^#/, "") : "";
   const tools = toolsFor(id);
   const arts = articlesFor(id);
 
@@ -1817,16 +1818,20 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
         )}
 
         <div className="v3-issue-source mt-8 flex items-center justify-between gap-3 border-t pt-4">
-          <a
-            href={`../${issue.file}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`打开 ${issue.no} 原始邮件（新窗口）`}
-            className="text-[13px] font-medium text-[var(--ds-blue)] hover:underline"
-          >
-            打开原始邮件 →
-          </a>
-          <span className="truncate text-[12px] text-[var(--muted-foreground)]">{issue.file}</span>
+          {publicUrl ? (
+            <a
+              href={publicUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={"打开 " + issue.no + " 公开原文（新窗口）"}
+              className="text-[13px] font-medium text-[var(--ds-blue)] hover:underline"
+            >
+              打开公开原文 →
+            </a>
+          ) : (
+            <span className="text-[13px] text-[var(--muted-foreground)]">原始邮件仅保存在本地工作区，未上传到公开站点</span>
+          )}
+          <span className="truncate text-[12px] text-[var(--muted-foreground)]">{publicUrl ? "Quaily · DEX 周刊" : "暂无公开原文地址"}</span>
         </div>
       </motion.div>
     </motion.div>
