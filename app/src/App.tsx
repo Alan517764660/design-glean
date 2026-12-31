@@ -1648,9 +1648,10 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
 
         {tools.length > 0 && (
           <>
-            <h3 className="mb-3 mt-8 text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
-              本期工具 · {tools.length}
-            </h3>
+            <details open={tools.length <= 5} className="mt-8 group">
+            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
+              <span>本期工具 · {tools.length}</span><ChevronDown className="size-4 transition-transform group-open:rotate-180" />
+            </summary>
             <div className="space-y-4">
               {Array.from(new Set(tools.map((t) => t.cat))).map((cat) => {
                 const st = catStyle(cat);
@@ -1712,14 +1713,16 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
                 );
               })}
             </div>
+            </details>
           </>
         )}
 
         {arts.length > 0 && (
           <>
-            <h3 className="mb-3 mt-8 text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
-              本期文章 · {arts.length}
-            </h3>
+            <details open={arts.length <= 3} className="mt-8 group">
+            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
+              <span>本期文章 · {arts.length}</span><ChevronDown className="size-4 transition-transform group-open:rotate-180" />
+            </summary>
             <div className="space-y-2">
               {arts.map((a) => {
                 const inner = (
@@ -1758,6 +1761,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
                 );
               })}
             </div>
+            </details>
           </>
         )}
 
