@@ -1034,7 +1034,7 @@ export default function App() {
               </div>
               {!q && restDex.length > 6 && (
                 <button onClick={() => setShowAllArchive((v) => !v)} className="mt-4 text-[13px] font-medium text-[var(--ds-blue)] hover:underline">
-                  {showAllArchive ? "收起往期" : `展开其余 \${restDex.length - 6} 期`}
+                  {showAllArchive ? "收起往期" : `展开其余 ${restDex.length - 6} 期`}
                 </button>
               )}
               {!restDex.some((i) => hit(`${i.title} ${i.lead}`)) && (
@@ -1107,7 +1107,7 @@ export default function App() {
                       </span>
                     </div>
                     <div className="grid gap-3 md:grid-cols-2">
-                      {list.map((i) => (
+                      {(expandedOther[name] || q ? list : list.slice(0, 1)).map((i) => (
                         <button
                           key={i.id}
                           onClick={() => openIssue(i.id)}
@@ -1125,6 +1125,11 @@ export default function App() {
                         </button>
                       ))}
                     </div>
+                    {!q && list.length > 1 && (
+                      <button onClick={() => setExpandedOther((v) => ({ ...v, [name]: !v[name] }))} className="mt-3 text-[13px] font-medium text-[var(--ds-blue)] hover:underline">
+                        {expandedOther[name] ? "收起其余期数" : `展开其余 ${list.length - 1} 期`}
+                      </button>
+                    )}
                   </div>
                 );
               })}
@@ -1380,6 +1385,7 @@ export default function App() {
                 .slice()
                 .sort((a, b) => b.month.localeCompare(a.month))
                 .filter((m) => hit(`${m.title} ${m.summary} ${m.highlights.join(" ")}`))
+                .filter((_, idx) => showAllMonthly || q || idx === 0)
                 .map((m, idx) => {
                   const [y, mo] = m.month.split("-");
                   const inner = (
@@ -1416,6 +1422,11 @@ export default function App() {
                   );
                 })}
             </div>
+            {!q && DATA.monthly.length > 1 && (
+              <button onClick={() => setShowAllMonthly((v) => !v)} className="mt-3 text-[13px] font-medium text-[var(--ds-blue)] hover:underline">
+                {showAllMonthly ? "收起旧月报" : `展开其余 ${DATA.monthly.length - 1} 个月报`}
+              </button>
+            )}
           </section>
         )}
 
