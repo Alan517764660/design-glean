@@ -40,6 +40,57 @@ import CommandPalette from "@/components/CommandPalette";
 type View = "dex" | "others" | "tools" | "articles" | "monthly";
 type Dim = "tag" | "cat" | "issue" | "flag";
 
+type Group = "all" | "design" | "ai" | "dev" | "visual" | "desktop";
+const GROUPS: { id: Group; label: string }[] = [
+  { id: "all", label: "全部" },
+  { id: "design", label: "设计创作" },
+  { id: "ai", label: "AI 与 Agent" },
+  { id: "dev", label: "开发与组件" },
+  { id: "visual", label: "视觉资源" },
+  { id: "desktop", label: "效率与桌面" },
+];
+const GROUP_CATS: Record<Exclude<Group, "all">, string[]> = {
+  design: ["设计工具"],
+  ai: ["AI 模型与平台", "Agent 与开发"],
+  dev: ["组件与设计系统"],
+  visual: ["字体与视觉"],
+  desktop: ["桌面与小工具"],
+};
+const SUBCATS: Record<Exclude<Group, "all">, string[]> = {
+  design: ["界面与原型", "动效与视频", "3D 与空间", "截图与录屏", "品牌与 Logo"],
+  ai: ["AI 设计生成", "Agent 技能", "AI 编程", "多 Agent 协作", "AI 模型与平台"],
+  dev: ["UI 组件", "设计系统", "图标组件", "Web 特效", "开发辅助"],
+  visual: ["字体", "图标", "插画与图形", "配色与渐变", "纹理与背景", "视觉参考"],
+  desktop: ["Mac 工具", "窗口与工作区", "文件与上传", "阅读与笔记", "浏览器", "个人信息管理"],
+};
+function toolGroup(t: Tool): Group {
+  if (t.cat === "AI 模型与平台") return "ai";
+  if (t.cat === "组件与设计系统") return "dev";
+  if (t.cat === "字体与视觉") return "visual";
+  if (t.cat === "桌面与小工具") return "desktop";
+  if (t.cat === "Agent 与开发") return "ai";
+  return "design";
+}
+function toolSubcat(t: Tool): string {
+  const tags = t.tags ?? [];
+  if (tags.includes("字体")) return "字体";
+  if (tags.includes("图标")) return "图标";
+  if (tags.includes("截图录屏")) return "截图与录屏";
+  if (tags.includes("3D")) return "3D 与空间";
+  if (tags.includes("动效") || tags.includes("音频视频")) return "动效与视频";
+  if (tags.includes("原型")) return "界面与原型";
+  if (tags.includes("渐变") || tags.includes("配色")) return "配色与渐变";
+  if (tags.includes("组件与系统")) return "设计系统";
+  if (tags.includes("开发者工具")) return "开发辅助";
+  if (tags.includes("浏览器")) return "浏览器";
+  if (tags.includes("笔记与文档")) return "阅读与笔记";
+  if (toolGroup(t) === "ai") return "AI 模型与平台";
+  if (toolGroup(t) === "desktop") return "Mac 工具";
+  if (toolGroup(t) === "dev") return "UI 组件";
+  if (toolGroup(t) === "visual") return "视觉参考";
+  return "界面与原型";
+}
+
 const VIEW_IDS: View[] = ["dex", "others", "tools", "articles", "monthly"];
 
 const NAV: { id: View; label: string }[] = [
@@ -83,6 +134,8 @@ interface Route {
   iss: string[];
   flag: string[];
   issue: string | null;
+  group: Group;
+  subcat: string;
 }
 
 const EMPTY_ROUTE: Route = {
@@ -95,6 +148,8 @@ const EMPTY_ROUTE: Route = {
   iss: [],
   flag: [],
   issue: null,
+  group: "all",
+  subcat: "",
 };
 
 function parseHash(hash: string): Route {
@@ -120,6 +175,8 @@ function parseHash(hash: string): Route {
     iss: p.getAll("issue"),
     flag: p.getAll("flag"),
     issue: null,
+    group: (p.get("group") as Group) || "all",
+    subcat: p.get("subcat") ?? "",
   };
 }
 
@@ -129,6 +186,8 @@ function toUrl(r: Route): string {
   if (r.q) p.set("q", r.q);
   if (r.dex) p.set("dex", "1");
   if (r.src && r.src !== "全部") p.set("src", r.src);
+  if (r.group !== "all") p.set("group", r.group);
+  if (r.subcat) p.set("subcat", r.subcat);
   r.tag.forEach((v) => p.append("tag", v));
   r.cat.forEach((v) => p.append("cat", v));
   r.iss.forEach((v) => p.append("issue", v));
@@ -378,18 +437,31 @@ function FilterGroups({
   flags,
   issues,
   onToggle,
+  group = "all",
+  subcat = "",
+  subcatCounts = {},
 }: {
   tags: FilterItem[];
   cats: FilterItem[];
   flags: FilterItem[];
   issues: FilterItem[];
   onToggle: (dim: Dim, key: string) => void;
+  group?: Group;
+  subcat?: string;
+  subcatCounts?: Record<string, number>;
 }) {
   const [showAllTags, setShowAllTags] = useState(false);
+  const subcats = group === "all" ? [] : SUBCATS[group];
   const visibleTags = showAllTags ? tags : tags.slice(0, 8);
 
   return (
     <div className="space-y-5">
+      {group !== "all" && <RailGroup label="细分用途">
+        {subcats.map((label) => (
+          <RailRow key={label} item={{ key: label, label, count: subcatCounts[label] ?? 0, active: subcat === label }} onClick={() => onToggle("tag", label)} />
+        ))}
+      </RailGroup>}
+      <div className={group !== "all" ? "hidden" : "block"}>
       <RailGroup label="用途能力">
         {visibleTags.map((it) => (
           <RailRow key={it.key} item={it} onClick={() => onToggle("tag", it.key)} />
@@ -404,6 +476,7 @@ function FilterGroups({
           </button>
         )}
       </RailGroup>
+      </div>
 
       <RailGroup label="类别">
         {cats.map((it) => (
@@ -442,7 +515,7 @@ export default function App() {
   const reduceMotion = useReducedMotion();
   const [railOpen, setRailOpen] = useState(false);
 
-  const { view, q, src: srcSel, dex: dexOnly, issue: openId } = route;
+  const { view, q, src: srcSel, dex: dexOnly, issue: openId, group, subcat } = route;
   const fTags = route.tag;
   const fCats = route.cat;
   const fIssues = route.iss;
@@ -516,7 +589,10 @@ export default function App() {
   };
 
   const inScope = (t: Tool) =>
-    (!dexOnly || isDex(t.src)) && hit(`${t.name} ${t.use} ${issueLabel(t.src)}`);
+    (!dexOnly || isDex(t.src)) &&
+    (group === "all" || toolGroup(t) === group) &&
+    (!subcat || toolSubcat(t) === subcat) &&
+    hit(`${t.name} ${t.use} ${issueLabel(t.src)}`);
 
   const tools = useMemo(
     () =>
@@ -572,15 +648,19 @@ export default function App() {
   );
 
   const toggleDim = (dim: Dim, val: string) => {
+    if (dim === "tag") {
+      nav({ subcat: subcat === val ? "" : val, tag: [], cat: [] });
+      return;
+    }
     const cur = { tag: fTags, cat: fCats, issue: fIssues, flag: fFlags }[dim];
     const next = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val];
     const patch: Partial<Route> =
-      dim === "tag" ? { tag: next } : dim === "cat" ? { cat: next } : dim === "issue" ? { iss: next } : { flag: next };
+      dim === "cat" ? { cat: next } : dim === "issue" ? { iss: next } : { flag: next };
     nav(patch);
   };
 
   const resetFilters = () => {
-    nav({ tag: [], cat: [], iss: [], flag: [], dex: false, q: "" });
+    nav({ tag: [], cat: [], iss: [], flag: [], dex: false, q: "", group: "all", subcat: "" });
   };
 
   const activeCount =
@@ -610,6 +690,11 @@ export default function App() {
     count: facetCount("issue", o.id),
     active: fIssues.includes(o.id),
   }));
+  const subcatCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    DATA.tools.forEach((t) => { const s = toolSubcat(t); counts[s] = (counts[s] ?? 0) + 1; });
+    return counts;
+  }, []);
 
   const articleSourceGroup = (src: string) => {
     const n = Number((issueLabel(src).match(/#(\d+)/) ?? [])[1]);
@@ -1067,6 +1152,21 @@ export default function App() {
               }
             />
 
+            <div className="mb-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="工具大类别">
+              {GROUPS.map((g) => (
+                <button
+                  key={g.id}
+                  role="tab"
+                  aria-selected={group === g.id}
+                  onClick={() => nav({ group: g.id, subcat: "", tag: [], cat: [] })}
+                  className={cn(
+                    "shrink-0 rounded-lg px-3.5 py-2 text-[13px] font-medium transition-colors",
+                    group === g.id ? "bg-[var(--ds-blue)] text-white" : "bg-white text-[var(--muted-foreground)] hover:text-[var(--ds-ink)]"
+                  )}
+                >{g.label}</button>
+              ))}
+            </div>
+
             <div className="mb-3 flex items-center gap-2 lg:hidden">
               <button
                 onClick={() => nav({ dex: !dexOnly })}
@@ -1118,6 +1218,9 @@ export default function App() {
                     flags={filterFlags}
                     issues={filterIssues}
                     onToggle={toggleDim}
+                    group={group}
+                    subcat={subcat}
+                    subcatCounts={subcatCounts}
                   />
                 </div>
                 </div>
@@ -1394,6 +1497,9 @@ export default function App() {
                   flags={filterFlags}
                   issues={filterIssues}
                   onToggle={toggleDim}
+                  group={group}
+                  subcat={subcat}
+                  subcatCounts={subcatCounts}
                 />
               </div>
               <div className="shrink-0 border-t bg-white px-4 py-3">
