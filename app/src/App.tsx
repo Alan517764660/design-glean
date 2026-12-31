@@ -31,7 +31,6 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Marquee } from "@/components/magic/marquee";
-import { BorderBeam } from "@/components/magic/border-beam";
 import { BlurFade } from "@/components/magic/blur-fade";
 import { MagicCard } from "@/components/magic/magic-card";
 import { ShimmerButton } from "@/components/magic/shimmer-button";
@@ -744,7 +743,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[var(--background)]">
       {/* ── 顶栏 ── */}
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 md:px-8">
@@ -785,7 +784,7 @@ export default function App() {
           <button
             onClick={() => setPaletteOpen(true)}
             aria-label="搜索工具、文章、期号（⌘K）"
-            className="ml-auto flex h-9 shrink-0 items-center gap-2 rounded-lg border bg-[var(--muted)]/60 px-2.5 text-left text-[13px] text-[#9aa1ad] transition-colors hover:border-[#cfd6e4] hover:bg-white sm:w-full sm:max-w-[260px]"
+            className="ml-auto flex h-9 shrink-0 items-center gap-2 rounded-lg border bg-[var(--muted)]/60 px-2.5 text-left text-[13px] text-[#586174] transition-colors hover:border-[#cfd6e4] hover:bg-white sm:w-full sm:max-w-[260px]"
           >
             <Search className="size-3.5 shrink-0" />
             <span className="hidden truncate sm:inline">搜索工具、文章、期号…</span>
@@ -822,7 +821,7 @@ export default function App() {
             <section className="relative mt-6 overflow-hidden rounded-3xl border border-[#dce5f7] shadow-[0_24px_60px_-46px_rgba(77,107,254,.6)]">
               <div className="relative md:h-[360px]">
                 {/* 移动端：插画作为顶部横幅；桌面：插画铺满整块 */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-[152px] md:inset-0 md:h-full">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-[112px] md:inset-0 md:h-full">
                   <img
                     src={banner}
                     alt="设计拾遗 · 深蓝水面的鲸鱼少女插画"
@@ -834,7 +833,7 @@ export default function App() {
 
                 <div className="relative flex flex-col justify-center px-6 pb-5 pt-[172px] md:h-full md:px-10 md:py-0">
                   <BlurFade delay={0.05}>
-                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border bg-white/70 px-3 py-1 text-[12px] backdrop-blur">
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-[12px] backdrop-blur">
                       <span className="relative flex size-1.5">
                         <span className="ds-ping absolute inline-flex size-full animate-ping rounded-full bg-[var(--ds-blue)] opacity-70" />
                         <span className="relative inline-flex size-1.5 rounded-full bg-[var(--ds-blue)]" />
@@ -911,7 +910,6 @@ export default function App() {
               />
 
               <div className="relative overflow-hidden rounded-2xl bg-white">
-                <BorderBeam size={240} duration={9} colorFrom={DEX_ACCENT} colorTo={SKY} />
                 <div className="grid gap-8 p-6 md:grid-cols-[1.35fr_1fr] md:p-8">
                   <div>
                     <div className="mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
@@ -1410,7 +1408,6 @@ export default function App() {
                     <BlurFade key={m.month} delay={idx * 0.06} inView>
                       {idx === 0 ? (
                         <div className="relative overflow-hidden rounded-2xl border bg-white p-6 md:p-7">
-                          <BorderBeam size={180} duration={11} colorFrom={DEX_ACCENT} colorTo={SKY} />
                           {inner}
                         </div>
                       ) : (
