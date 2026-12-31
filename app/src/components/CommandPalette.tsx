@@ -188,7 +188,7 @@ export default function CommandPalette({
               setQ(e.target.value);
               setActive(0);
             }}
-            placeholder="搜工具、用途、文章、期号…"
+            placeholder="搜索工具、文章或期号…"
             className="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#9aa1ad]"
           />
           {q && (
@@ -226,7 +226,7 @@ export default function CommandPalette({
                         <Mark text={tool.use ?? ""} q={q.trim()} />
                       </span>
                     </span>
-                    <span className="mt-1 flex shrink-0 items-center gap-2">
+                    <span className="mt-1 flex basis-full flex-wrap items-center gap-2 sm:basis-auto sm:shrink-0">
                       <span className="rounded-md bg-[var(--muted)] px-1.5 py-1 text-[11px] text-[#69717f]">{tool.cat}</span>
                       <span className={cn("rounded-md px-1.5 py-1 text-[11px]", isDex(tool.src) ? "bg-[#eef2ff] text-[#3c52c9]" : "bg-[#f4f5f7] text-[#7b8290]")}>
                         {issueLabel(tool.src)}

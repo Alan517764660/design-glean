@@ -715,7 +715,7 @@ export default function App() {
   );
 
   const srcCats = useMemo(
-    () => ["全部", ...Array.from(new Set(DATA.articles.map((a) => articleSourceGroup(a.src))))],
+    () => ["全部", ...Array.from(new Set(DATA.articles.map((a) => articleSourceGroup(a.src)).filter(Boolean)))],
     []
   );
 
@@ -831,7 +831,7 @@ export default function App() {
                   <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(255,255,255,.93)_0%,rgba(255,255,255,.88)_28%,rgba(255,255,255,.58)_40%,rgba(255,255,255,.16)_50%,rgba(255,255,255,0)_60%)] md:block" />
                 </div>
 
-                <div className="relative flex flex-col justify-center px-6 pb-5 pt-[172px] md:h-full md:px-10 md:py-0">
+                <div className="relative flex flex-col justify-center px-6 pb-5 pt-[124px] md:h-full md:px-10 md:py-0">
                   <BlurFade delay={0.05}>
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-[12px] backdrop-blur">
                       <span className="relative flex size-1.5">
@@ -1646,7 +1646,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
         {tools.length > 0 && (
           <>
             <details open={tools.length <= 5} className="mt-8 group">
-            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
+            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[#586174]">
               <span>本期工具 · {tools.length}</span><ChevronDown className="size-4 transition-transform group-open:rotate-180" />
             </summary>
             <div className="space-y-4">
@@ -1717,7 +1717,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
         {arts.length > 0 && (
           <>
             <details open={arts.length <= 3} className="mt-8 group">
-            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
+            <summary className="mb-3 flex cursor-pointer list-none items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[#586174]">
               <span>本期文章 · {arts.length}</span><ChevronDown className="size-4 transition-transform group-open:rotate-180" />
             </summary>
             <div className="space-y-2">
