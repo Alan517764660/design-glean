@@ -240,7 +240,7 @@ function Pill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-medium leading-4",
+        "inline-flex items-center gap-1 rounded-md px-4 py-2 text-[12px] font-medium leading-4",
         tone === "default" && "bg-[var(--muted)] text-[#6b7280]",
         tone === "blue" && "bg-[var(--secondary)] text-[var(--secondary-foreground)]",
         tone === "dex" && "bg-[var(--ds-blue)]/10 text-[var(--ds-blue)]"
@@ -372,7 +372,7 @@ function RailRow({ item, onClick }: { item: FilterItem; onClick: () => void }) {
       onClick={onClick}
       aria-pressed={item.active}
       className={cn(
-        "flex min-h-11 w-full items-center gap-2 rounded-md px-2 py-2 text-left text-[13px] transition-colors lg:min-h-[32px] lg:py-1.5",
+        "flex min-h-12 w-full items-center gap-2 rounded-md px-4 py-2 text-left text-[13px] transition-colors",
         item.active
           ? "bg-[#eef2ff] font-medium text-[#3c52c9]"
           : item.count === 0
@@ -497,7 +497,7 @@ function FilterGroups({
         {tags.length > 8 && (
           <button
             onClick={() => setShowAllTags((v) => !v)}
-            className="mt-1 flex min-h-11 w-full items-center rounded-md px-2 py-2 text-left text-[12px] font-medium text-[var(--ds-blue)] hover:bg-[var(--muted)] lg:min-h-[32px] lg:py-1.5"
+            className="mt-1 flex min-h-12 w-full items-center rounded-md px-4 py-2 text-left text-[12px] font-medium text-[var(--ds-blue)] hover:bg-[var(--muted)]"
           >
             {showAllTags ? "收起" : `更多 ${tags.length - 8}`}
             <ChevronDown className={cn("ml-1 size-3.5 transition-transform", showAllTags && "rotate-180")} />
@@ -807,9 +807,7 @@ export default function App() {
                 )}
               >
                 {n.label}
-                {n.id === "dex" && (
-                  <span className="ml-1 inline-block size-1.5 -translate-y-1.5 rounded-full bg-[var(--ds-blue)]" />
-                )}
+
               </button>
             ))}
           </nav>
@@ -817,7 +815,7 @@ export default function App() {
           <button
             onClick={() => setPaletteOpen(true)}
             aria-label="搜索工具、文章、期号（⌘K）"
-            className="ml-auto flex h-9 shrink-0 items-center gap-2 rounded-lg border bg-[var(--muted)]/60 px-2.5 text-left text-[13px] text-[#586174] transition-colors hover:border-[#cfd6e4] hover:bg-white sm:w-full sm:max-w-[260px]"
+            className="ml-auto flex h-11 shrink-0 items-center gap-2 rounded-lg border bg-[var(--muted)]/60 px-4 text-left text-[13px] text-[#586174] transition-colors hover:border-[#cfd6e4] hover:bg-white sm:w-full sm:max-w-[260px]"
           >
             <Search className="size-3.5 shrink-0" />
             <span className="hidden truncate sm:inline">搜索工具、文章、期号…</span>
@@ -835,7 +833,7 @@ export default function App() {
               onClick={() => go(n.id)}
               aria-current={view === n.id ? "page" : undefined}
               className={cn(
-                "shrink-0 rounded-lg px-2 py-1 text-[13px] font-medium",
+                "min-h-11 shrink-0 rounded-lg px-2 py-1 text-[13px] font-medium",
                 view === n.id
                   ? "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
                   : "text-[var(--muted-foreground)]"
@@ -1103,7 +1101,7 @@ export default function App() {
                     <button
                       onClick={() => setAllChips((v) => !v)}
                       aria-expanded={allChips}
-                      className="mt-3 inline-flex min-h-8 items-center rounded px-1 text-[13px] font-medium text-[var(--ds-blue)] underline-offset-4 hover:underline"
+                      className="mt-3 inline-flex min-h-12 items-center rounded px-1 text-[13px] font-medium text-[var(--ds-blue)] underline-offset-4 hover:underline"
                     >
                       {allChips ? "收起" : `展开全部 ${dexTools().length} 个工具`}
                     </button>
@@ -1258,7 +1256,7 @@ export default function App() {
                     <button
                       onClick={resetFilters}
                       className={cn(
-                        "-mr-1 h-8 min-w-11 rounded px-2 text-[12px] underline-offset-2 hover:underline",
+                        "-mr-1 h-12 min-w-12 rounded px-2 text-[12px] underline-offset-2 hover:underline",
                         activeCount ? "text-[var(--ds-blue)]" : "pointer-events-none text-[#c2c8d2]"
                       )}
                     >
@@ -1295,7 +1293,7 @@ export default function App() {
                           key={`${dim}-${v}`}
                           onClick={() => toggleDim(dim, v)}
                           aria-label={`移除筛选：${dim === "issue" ? issueLabel(v) : v}`}
-                          className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#d7e0f5] bg-[#eef2ff] px-2.5 py-1 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                          className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
                         >
                           {dim === "issue" ? issueLabel(v) : v}
                           <X className="size-3" />
@@ -1306,7 +1304,7 @@ export default function App() {
                       <button
                         onClick={() => nav({ subcat: "" })}
                         aria-label={`移除子类浏览范围：${subcat}`}
-                        className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#d7e0f5] bg-[#eef2ff] px-2.5 py-1 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
                       >
                         子类：{subcat}
                         <X className="size-3" />
@@ -1316,7 +1314,7 @@ export default function App() {
                       <button
                         onClick={() => nav({ dex: false })}
                         aria-label="移除筛选：只看 DEX"
-                        className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#d7e0f5] bg-[#eef2ff] px-2.5 py-1 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
                       >
                         只看 DEX
                         <X className="size-3" />
@@ -1326,7 +1324,7 @@ export default function App() {
                       <button
                         onClick={() => nav({ q: "" })}
                         aria-label={`移除关键词 ${q}`}
-                        className="inline-flex min-h-8 items-center gap-1 rounded-full border border-[#d7e0f5] bg-[#eef2ff] px-2.5 py-1 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                        className="inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
                       >
                         关键词「{q}」
                         <X className="size-3" />
@@ -1387,7 +1385,7 @@ export default function App() {
               <button
                 onClick={() => nav({ q: "" })}
                 aria-label={`移除关键词 ${q}`}
-                className="mb-3 inline-flex min-h-8 items-center gap-1 rounded-full border border-[#d7e0f5] bg-[#eef2ff] px-2.5 py-1 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
+                className="mb-3 inline-flex min-h-12 items-center gap-1 rounded-2xl border border-[#d7e0f5] bg-[#eef2ff] px-4 py-2 text-[12px] text-[#3c52c9] hover:border-[#b9c8ef]"
               >
                 关键词「{q}」
                 <X className="size-3" />
@@ -1400,7 +1398,7 @@ export default function App() {
                   onClick={() => nav({ src: c })}
                   aria-pressed={srcSel === c}
                   className={cn(
-                    "rounded-full border px-3 py-1 text-[13px] transition-colors",
+                    "rounded-2xl border px-4 py-2 text-[13px] transition-colors",
                     srcSel === c
                       ? "border-[var(--ds-ink)] bg-[var(--ds-ink)] text-white"
                       : "bg-white text-[#5c6470] hover:border-[#cfd6e4]"
