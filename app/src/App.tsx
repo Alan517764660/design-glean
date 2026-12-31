@@ -611,17 +611,24 @@ export default function App() {
     active: fIssues.includes(o.id),
   }));
 
+  const articleSourceGroup = (src: string) => {
+    const n = Number((issueLabel(src).match(/#(\d+)/) ?? [])[1]);
+    if (!Number.isFinite(n)) return issueLabel(src);
+    const start = Math.floor(n / 10) * 10;
+    return `DEX 周刊 #${start}–#${start + 9}`;
+  };
+
   const articles = useMemo(
     () =>
       DATA.articles
-        .filter((a) => srcSel === "全部" || issueLabel(a.src) === srcSel)
+        .filter((a) => srcSel === "全部" || articleSourceGroup(a.src) === srcSel)
         .filter((a) => hit(`${a.title} ${a.by} ${a.point}`))
         .sort((a, b) => Number(isDex(b.src)) - Number(isDex(a.src))),
     [srcSel, q]
   );
 
   const srcCats = useMemo(
-    () => ["全部", ...Array.from(new Set(DATA.articles.map((a) => issueLabel(a.src))))],
+    () => ["全部", ...Array.from(new Set(DATA.articles.map((a) => articleSourceGroup(a.src))))],
     []
   );
 
