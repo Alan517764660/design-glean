@@ -599,7 +599,7 @@ export default function App() {
       sortedTools.filter(
         (t) => inScope(t) && dimOk(t, "tag") && dimOk(t, "cat") && dimOk(t, "issue") && dimOk(t, "flag")
       ),
-    [sortedTools, q, dexOnly, fTags, fCats, fIssues, fFlags]
+    [sortedTools, q, dexOnly, group, subcat, fTags, fCats, fIssues, fFlags]
   );
 
   /** 某一维度里某个选项的数量：在其他筛选条件下计算（像购物平台的 facets） */
@@ -1527,7 +1527,7 @@ export default function App() {
         }}
         onShowAllTools={(kw) => {
           setPaletteOpen(false);
-          nav({ q: kw, src: "全部", view: "tools" });
+          nav({ q: kw, src: "全部", view: "tools", group: "all", subcat: "", tag: [], cat: [], iss: [], flag: [], dex: false });
         }}
       />
     </div>
