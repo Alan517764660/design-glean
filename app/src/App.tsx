@@ -686,7 +686,7 @@ export default function App() {
     const cur = { tag: fTags, cat: fCats, issue: fIssues, flag: fFlags }[dim];
     const next = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val];
     const patch: Partial<Route> =
-      dim === "cat" ? { cat: next } : dim === "issue" ? { iss: next } : { flag: next };
+      dim === "tag" ? { tag: next } : dim === "cat" ? { cat: next } : dim === "issue" ? { iss: next } : { flag: next };
     nav(patch);
   };
 
@@ -757,7 +757,7 @@ export default function App() {
       }
       return;
     }
-    nav({ view: v, src: "全部", issue: null, tag: [], cat: [], iss: [], flag: [], dex: false, archive: false });
+    nav({ view: v, src: "全部", issue: null, tag: [], cat: [], iss: [], flag: [], dex: false, group: "all", subcat: "", archive: false });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
