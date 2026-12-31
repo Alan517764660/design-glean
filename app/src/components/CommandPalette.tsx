@@ -94,8 +94,8 @@ export default function CommandPalette({
     const out: Item[] = [];
     res.tools.slice(0, Q_LIMIT).forEach((x) => out.push({ kind: "tool", tool: x.tool }));
     if (res.tools.length > Q_LIMIT) out.push({ kind: "all-tools", n: res.tools.length });
-    res.articles.slice(0, Q_LIMIT).forEach((x) => out.push({ kind: "article", article: x.article }));
     res.issues.slice(0, Q_LIMIT).forEach((x) => out.push({ kind: "issue", issue: x.issue }));
+    res.articles.slice(0, Q_LIMIT).forEach((x) => out.push({ kind: "article", article: x.article }));
     return out;
   }, [res]);
 

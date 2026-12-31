@@ -26,6 +26,7 @@ import {
   otherIssues,
   toolsFor,
   type Article,
+  type Issue,
   type Tool,
 } from "@/data";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ import { ShimmerButton } from "@/components/magic/shimmer-button";
 import CommandPalette from "@/components/CommandPalette";
 
 type View = "dex" | "others" | "tools" | "articles" | "monthly";
-type Dim = "tag" | "cat" | "issue" | "flag";
+type Dim = "tag" | "subcat" | "cat" | "issue" | "flag";
 
 type Group = "all" | "design" | "ai" | "dev" | "visual" | "desktop";
 const GROUPS: { id: Group; label: string }[] = [
@@ -135,6 +136,7 @@ interface Route {
   issue: string | null;
   group: Group;
   subcat: string;
+  archive: boolean;
 }
 
 const EMPTY_ROUTE: Route = {
@@ -149,6 +151,7 @@ const EMPTY_ROUTE: Route = {
   issue: null,
   group: "all",
   subcat: "",
+  archive: false,
 };
 
 function parseHash(hash: string): Route {
@@ -176,6 +179,7 @@ function parseHash(hash: string): Route {
     issue: null,
     group: (p.get("group") as Group) || "all",
     subcat: p.get("subcat") ?? "",
+    archive: p.get("mode") === "archive",
   };
 }
 
@@ -187,6 +191,7 @@ function toUrl(r: Route): string {
   if (r.src && r.src !== "全部") p.set("src", r.src);
   if (r.group !== "all") p.set("group", r.group);
   if (r.subcat) p.set("subcat", r.subcat);
+  if (r.archive) p.set("mode", "archive");
   r.tag.forEach((v) => p.append("tag", v));
   r.cat.forEach((v) => p.append("cat", v));
   r.iss.forEach((v) => p.append("issue", v));
@@ -248,64 +253,15 @@ function Pill({
 
 /* 工具卡片：整卡可点，Magic UI 鼠标跟随光斑，不展示能力标签 */
 function ToolCard({ t }: { t: Tool }) {
-  const st = catStyle(t.cat);
-
   const body = (
-    <div className="relative flex h-full w-full flex-col px-4 py-4">
-      <div className="flex items-start gap-2">
-        <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">{t.name}</span>
-        {t.url ? (
-          <ArrowUpRight className="mt-[3px] size-3.5 shrink-0 text-[#c3c9d4] transition-all duration-200 group-hover/tool:-translate-y-0.5 group-hover/tool:translate-x-0.5 group-hover/tool:text-[var(--ds-blue)]" />
-        ) : (
-          <span className="mt-[2px] shrink-0 text-[12px] leading-4 text-[var(--ds-faint-strong)]">暂无链接</span>
-        )}
-      </div>
-      <p className="mt-1 line-clamp-2 min-h-[42px] pr-6 text-[13px] leading-relaxed text-[var(--muted-foreground)]">{t.use}</p>
-      <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
-        <span
-          className="inline-flex items-center rounded-md px-2 py-[3px] text-[12px] font-medium"
-          style={{ background: st.bg, color: st.fg }}
-        >
-          {t.cat}
-        </span>
-        <Pill>{issueLabel(t.src)}</Pill>
-      </div>
+    <div className="v3-tool-row-inner">
+      <div className="v3-tool-main"><strong>{t.name}</strong><em>{t.use}</em></div>
+      <div className="v3-tool-meta"><span>{t.cat}</span><span>{issueLabel(t.src)}</span>{!t.url && <span>暂无链接</span>}</div>
+      {t.url ? <ArrowUpRight className="size-4 v3-row-arrow" /> : <span className="v3-row-arrow v3-no-link">—</span>}
     </div>
   );
-
-  const shell =
-    "group/tool flex h-full rounded-xl outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-[var(--ds-blue)]/45 focus-visible:ring-offset-2";
-
-  if (!t.url)
-    return (
-      <div
-        aria-description="该工具暂无外链"
-        className={cn(shell, "cursor-default bg-[var(--ds-paper)]")}
-      >
-        {body}
-      </div>
-    );
-
-  return (
-    <a
-      href={t.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`打开 ${t.name}（新窗口）`}
-      className={shell}
-    >
-      <MagicCard
-        gradientSize={240}
-        gradientColor="#dfe6ff"
-        gradientOpacity={0.7}
-        gradientFrom="#cbd7ff"
-        gradientTo="#e6ecff"
-        className="h-full w-full rounded-xl"
-      >
-        {body}
-      </MagicCard>
-    </a>
-  );
+  if (!t.url) return <div className="v3-tool-row" aria-description="该工具暂无外链">{body}</div>;
+  return <a className="v3-tool-row" href={t.url} target="_blank" rel="noopener noreferrer" aria-label={"打开 " + t.name + "（新窗口）"}>{body}</a>;
 }
 
 /* 文章卡片：与工具卡同构，整卡可点，标题是视觉主体 */
@@ -430,6 +386,62 @@ function RailRow({ item, onClick }: { item: FilterItem; onClick: () => void }) {
   );
 }
 
+function V3Home({ latest, onOpenIssue, onGo }: { latest: Issue; onOpenIssue: (id: string) => void; onGo: (view: View) => void }) {
+  const featuredTools = toolsFor(latest.id).slice(0, 5);
+  return (
+    <div className="v3-page">
+      <section className="v3-cover">
+        <div className="v3-cover-copy">
+          <p className="v3-kicker">DESIGN GLEAN · DEX WEEKLY</p>
+          <p className="v3-meta">{latest.no} · {latest.date}</p>
+          <h1>{latest.title}</h1>
+          <p className="v3-lead">{latest.lead}</p>
+          <div className="v3-actions">
+            <button className="v3-primary" onClick={() => onOpenIssue(latest.id)}>读本期 <ArrowUpRight className="size-4" /></button>
+            <button className="v3-text-action" onClick={() => onGo("tools")}>找工具 <ChevronRight className="size-4" /></button>
+          </div>
+        </div>
+        <div className="v3-cover-art">
+          <img src={banner} alt="设计拾遗主视觉" />
+          <span>把设计圈的变化<br />拾成一册</span>
+        </div>
+      </section>
+
+      <section className="v3-paths" aria-label="快速入口">
+        <button onClick={() => onGo("tools")}><span>01</span><strong>找工具</strong><em>按用途和能力查找收录工具</em><ChevronRight className="size-4" /></button>
+        <button onClick={() => onGo("articles")}><span>02</span><strong>读观点</strong><em>浏览设计文章与行业判断</em><ChevronRight className="size-4" /></button>
+        <button onClick={() => onGo("monthly")}><span>03</span><strong>看月报</strong><em>用一个月的时间线读懂变化</em><ChevronRight className="size-4" /></button>
+        <button onClick={() => onGo("others")}><span>04</span><strong>追周刊</strong><em>查看其他设计刊物的最新一期</em><ChevronRight className="size-4" /></button>
+      </section>
+
+      <section className="v3-section v3-featured-tools">
+        <div className="v3-section-head"><div><p className="v3-kicker">FROM THIS ISSUE</p><h2>本期工具</h2></div><button className="v3-text-action" onClick={() => onGo("tools")}>查看全部 DEX 工具 <ArrowUpRight className="size-4" /></button></div>
+        <div className="v3-tool-preview">
+          {featuredTools.map((t) => <button key={t.name} onClick={() => onGo("tools")}><span><strong>{t.name}</strong><em>{t.use}</em></span><ArrowUpRight className="size-4" /></button>)}
+        </div>
+      </section>
+
+      <section className="v3-archive-teaser">
+        <div><p className="v3-kicker">ARCHIVE</p><h2>DEX 往期</h2><p>按时间找回每一期设计周刊。</p></div>
+        <a href="#dex?mode=archive">进入档案 <ArrowUpRight className="size-4" /></a>
+      </section>
+    </div>
+  );
+}
+
+function V3Archive({ q, onOpenIssue }: { q: string; onOpenIssue: (id: string) => void }) {
+  const hitIssue = (i: Issue) => !q || (i.no + " " + i.date + " " + i.title + " " + i.lead).toLowerCase().includes(q.toLowerCase());
+  return (
+    <section className="v3-page v3-archive-page">
+      <div className="v3-page-intro"><p className="v3-kicker">DEX ARCHIVE</p><h1>每一期，都可以被找回</h1><p>按日期浏览 DEX 周刊，打开任意一期查看完整工具、文章和原始邮件。</p></div>
+      <div className="v3-archive-list">
+        {dexIssues().filter(hitIssue).map((i) => <button key={i.id} onClick={() => onOpenIssue(i.id)} className="v3-archive-row"><span className="v3-archive-no">{i.no}</span><span className="v3-archive-date">{i.date}</span><span className="v3-archive-content"><strong>{i.title}</strong><em>{i.lead}</em></span><span className="v3-archive-count">{toolsFor(i.id).length} 工具</span><ArrowUpRight className="size-4" /></button>)}
+      </div>
+      {!dexIssues().some(hitIssue) && <div className="v3-empty">没有匹配的 DEX 期数。</div>}
+    </section>
+  );
+}
+
 function FilterGroups({
   tags,
   cats,
@@ -457,7 +469,7 @@ function FilterGroups({
     <div className="space-y-5">
       {group !== "all" && <RailGroup label="细分用途">
         {subcats.map((label) => (
-          <RailRow key={label} item={{ key: label, label, count: subcatCounts[label] ?? 0, active: subcat === label }} onClick={() => onToggle("tag", label)} />
+          <RailRow key={label} item={{ key: label, label, count: subcatCounts[label] ?? 0, active: subcat === label }} onClick={() => onToggle("subcat", label)} />
         ))}
       </RailGroup>}
       <div className={group !== "all" ? "hidden" : "block"}>
@@ -517,7 +529,7 @@ export default function App() {
   const [expandedOther, setExpandedOther] = useState<Record<string, boolean>>({});
   const [showAllMonthly, setShowAllMonthly] = useState(false);
 
-  const { view, q, src: srcSel, dex: dexOnly, issue: openId, group, subcat } = route;
+  const { view, q, src: srcSel, dex: dexOnly, issue: openId, group, subcat, archive } = route;
   const fTags = route.tag;
   const fCats = route.cat;
   const fIssues = route.iss;
@@ -650,7 +662,7 @@ export default function App() {
   );
 
   const toggleDim = (dim: Dim, val: string) => {
-    if (dim === "tag") {
+    if (dim === "subcat") {
       nav({ subcat: subcat === val ? "" : val, tag: [], cat: [] });
       return;
     }
@@ -666,7 +678,7 @@ export default function App() {
   };
 
   const activeCount =
-    fTags.length + fCats.length + fIssues.length + fFlags.length + (dexOnly ? 1 : 0) + (q ? 1 : 0);
+    fTags.length + fCats.length + fIssues.length + fFlags.length + (subcat ? 1 : 0) + (dexOnly ? 1 : 0) + (q ? 1 : 0);
 
   const filterTags: FilterItem[] = tagOptions.map((t) => ({
     key: t,
@@ -721,10 +733,14 @@ export default function App() {
 
   const go = (v: View) => {
     if (v === routeRef.current.view) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (v === "dex" && routeRef.current.archive) {
+        nav({ archive: false });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       return;
     }
-    nav({ view: v, src: "全部", issue: null, tag: [], cat: [], iss: [], flag: [], dex: false });
+    nav({ view: v, src: "全部", issue: null, tag: [], cat: [], iss: [], flag: [], dex: false, archive: false });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -816,7 +832,15 @@ export default function App() {
 
       <main className="mx-auto max-w-6xl px-5 pb-24 md:px-8">
         {/* ── DEX 视图 ── */}
-        {view === "dex" && (
+        {view === "dex" && !archive && (
+          <V3Home latest={latest} onOpenIssue={openIssue} onGo={go} />
+        )}
+
+        {view === "dex" && archive && (
+          <V3Archive q={q} onOpenIssue={openIssue} />
+        )}
+
+        {false && view === "dex" && (
           <>
             <section className="relative mt-6 overflow-hidden rounded-3xl border border-[#dce5f7] shadow-[0_24px_60px_-46px_rgba(77,107,254,.6)]">
               <div className="relative md:h-[360px]">
@@ -1302,7 +1326,7 @@ export default function App() {
                 </p>
 
                 {tools.length ? (
-                  <div className="grid auto-rows-fr gap-3 md:grid-cols-2">
+                  <div className="v3-tool-list">
                     {tools.map((t, i) => (
                       <BlurFade key={`${t.name}-${t.src}-${i}`} className="h-full" delay={Math.min(i, 8) * 0.02} inView>
                         <ToolCard t={t} />
