@@ -10,6 +10,24 @@ def strip(t):
     t=re.sub(r'<[^>]+>','',t)
     return re.sub(r'[ \t]+',' ',html.unescape(t)).strip()
 
+def cover_from_html(body, title):
+    """优先找标注封面的主图；当前 Quaily 排版中标题后的第一张非头像图即封面。"""
+    tags = re.findall(r'<img\b[^>]*>', body, re.S | re.I)
+    candidates = []
+    for tag in tags:
+        src = re.search(r'(?:src|data-src)=["\']([^"\']+)', tag, re.I)
+        if not src:
+            continue
+        url = html.unescape(src.group(1))
+        alt_match = re.search(r'alt=["\']([^"\']*)', tag, re.I)
+        alt = strip(alt_match.group(1)) if alt_match else ''
+        if '42:42' in url or 'avatar' in alt.lower():
+            continue
+        if re.search(r'封面|cover', alt, re.I) or (title and title in alt):
+            return url
+        candidates.append(url)
+    return candidates[0] if candidates else ''
+
 def _li_items(seg):
     """新排版：<li><a href title>名字</a> - 描述</li>（外层 li 是分组名，无直接链接）。"""
     out=[]
@@ -46,6 +64,7 @@ def parse(n):
     body=m.group(1) if m else s
     h1=re.search(r'<h1[^>]*>(.*?)</h1>', body, re.S)
     title=strip(h1.group(1)) if h1 else ''
+    cover=cover_from_html(body, title)
     date=''
     for pat in [r'"datePublished"\s*:\s*"([^"]+)"', r'datetime="([^"]+)"']:
         d=re.search(pat, s)
@@ -65,7 +84,7 @@ def parse(n):
     for tag, inner in re.findall(r'<(h4|p|li)\b[^>]*>(.*?)</\1>', intro_html, re.S):
         txt=strip(inner)
         if txt: intro.append(txt)
-    return {'no':n,'title':title,'date':date,'intro':' '.join(intro)[:900],'sections':sections}
+    return {'no':n,'title':title,'date':date,'intro':' '.join(intro)[:900],'sections':sections,'cover':cover}
 
 if __name__=='__main__':
     n=sys.argv[1]

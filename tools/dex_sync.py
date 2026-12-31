@@ -109,7 +109,7 @@ def to_entries(mail):
         lines.append("")
     open(os.path.join(ROOT, f'mail/dex-{mail["no"]}-{date}.md'), 'w').write("\n".join(lines))
     issue = dict(id=iid, newsletter='DEX 周刊', no=f"#{mail['no']}", date=date,
-                 title=title, file=f"mail/dex-{mail['no']}-{date}.md", lead=lead, points=points)
+                 title=title, cover=d.get('cover', ''), file=f"mail/dex-{mail['no']}-{date}.md", lead=lead, points=points)
     return issue, tools, articles
 
 def main():

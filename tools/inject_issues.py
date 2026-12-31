@@ -9,7 +9,7 @@ def q(v): return json.dumps(v, ensure_ascii=False)
 iss = "\n".join(
     "    {\n"
     f"      id: {q(i['id'])}, newsletter: {q(i['newsletter'])}, no: {q(i['no'])}, date: {q(i['date'])},\n"
-    f"      title: {q(i['title'])}, file: {q(i['file'])},\n"
+    f"      title: {q(i['title'])}, cover: {q(i.get('cover', ''))}, file: {q(i['file'])},\n"
     f"      lead: {q(i['lead'])},\n"
     f"      points: {q(i['points'])}\n"
     "    }," for i in sorted(d['issues'], key=lambda x: x['date'], reverse=True))

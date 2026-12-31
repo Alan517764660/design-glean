@@ -402,7 +402,7 @@ function V3Home({ latest, onOpenIssue, onGo }: { latest: Issue; onOpenIssue: (id
           </div>
         </div>
         <div className="v3-cover-art">
-          <img src={banner} alt="设计拾遗主视觉" />
+          <img src={latest.cover || banner} alt={latest.cover ? latest.no + " " + latest.title + " 封面" : "设计拾遗主视觉"} />
           <span>把设计圈的变化<br />拾成一册</span>
         </div>
       </section>

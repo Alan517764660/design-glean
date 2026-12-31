@@ -7,6 +7,7 @@ export interface Issue {
   no: string;
   date: string;
   title: string;
+  cover?: string;
   file: string;
   lead: string;
   points: string[];
@@ -51,97 +52,97 @@ export const DATA = {
   issues: [
     {
       id: "dex-377", newsletter: "DEX 周刊", no: "#377", date: "2026-12-24",
-      title: "Arc已死", file: "mail/dex-377-2026-12-24.md",
+      title: "Arc已死", cover: "https://images.quaily.com/SOrm04BZ-dhyfwxmiA5WuSh8wnqpNyUjt2KUT0qYHUs/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/qdxhp0m2.webp", file: "mail/dex-377-2026-12-24.md",
       lead: "本期围绕设计师自制的多厂商 AI 用量查询工具展开，同时收录设计系统、Agent 技能、Mac 工具与 AI 时代的设计流程。",
       points: ["AI 用量与 Agent", "Mac 与设计工具", "AI 设计流程"]
     },
     {
       id: "dex-376", newsletter: "DEX 周刊", no: "#376", date: "2026-12-18",
-      title: "SkyDive", file: "mail/dex-376-2026-12-18.md",
+      title: "SkyDive", cover: "https://images.quaily.com/m2NC2AGirTlqE6U1juTXp6f9kO8o7tk5O0QW9cVx2IQ/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/1wmh7gpy.webp", file: "mail/dex-376-2026-12-18.md",
       lead: "本期聚焦 OpenAI Skydive 让 ChatGPT 实时查看并操作 Mac 的新能力，同时收录图标、设计系统、动效与可编程 3D 工具。",
       points: ["AI 操作电脑", "图标与设计系统", "3D 与动效"]
     },
     {
       id: "dex-375", newsletter: "DEX 周刊", no: "#375", date: "2026-12-09",
-      title: "Juice-1", file: "mail/dex-375-2026-12-09.md",
+      title: "Juice-1", cover: "https://images.quaily.com/ePgNs--uDEkyMlvk49YGxtUL5OLgEeNw2ihz6Vf_QLo/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/qm9hovy4.webp", file: "mail/dex-375-2026-12-09.md",
       lead: "Variant 团队发布面向设计品味的 Juice 模型，周刊记录了早期用户对生成质量的质疑；本期同时关注动效组件、字体资源和设计检查工具。",
       points: ["AI 设计质量", "动效与字体", "设计检查"]
     },
     {
       id: "dex-374", newsletter: "DEX 周刊", no: "#374", date: "2026-12-03",
-      title: "今年黑五有点无聊", file: "mail/dex-374-2026-12-03.md",
+      title: "今年黑五有点无聊", cover: "https://images.quaily.com/g2kpJg5scvgohEd7026rnRrFJkGPj2tH3NDb8gAAX7c/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/jolhml8e.webp", file: "mail/dex-374-2026-12-03.md",
       lead: "本期从 AI 整理黑五优惠的实践出发，关注设计系统检查、动效组件与设计素材，并收录轻量视频剪辑、工作区管理及设计 IDE。",
       points: ["设计系统", "创作工具", "品牌与原型"]
     },
     {
       id: "dex-373", newsletter: "DEX 周刊", no: "#373", date: "2026-11-24",
-      title: "UI SDK", file: "mail/dex-373-2026-11-24.md",
+      title: "UI SDK", cover: "https://images.quaily.com/JcATIMRmsJI3rl1j_EEjnmGSNfv3R_qBUUP7NHHus2o/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/q3vh40gp.webp", file: "mail/dex-373-2026-11-24.md",
       lead: "本周主线是 Vercel Labs 的 UI SDK：不是又一套组件库，而是面向 agent 的交互行为积木、无样式组件加 Agent 可读写的操作接口；封面还撞上 Docker 的品牌焕新。",
       points: ["UI SDK", "Agent 组件", "Docker 换新"]
     },
     {
       id: "dex-372", newsletter: "DEX 周刊", no: "#372", date: "2026-11-19",
-      title: "Devin Bots", file: "mail/dex-372-2026-11-19.md",
+      title: "Devin Bots", cover: "https://images.quaily.com/8jQbEELyXU2vUuxkjkMPXXJxW5X_RTHZ0cyLOFp9apk/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/18xho54m.webp", file: "mail/dex-372-2026-11-19.md",
       lead: "本周最惊艳的是 Devin 的 Bot 产品：前 Shopify 的 Eric Hu 带队、Porto Rocha 协作，品牌、bot 形象、网站与宣传片都很完整；Figma 也终于补上 3D Transforms。",
       points: ["Devin Bots", "Figma 3D 变换", "Vitrum 图标"]
     },
     {
       id: "dex-362", newsletter: "DEX 周刊", no: "#362", date: "2026-09-01",
-      title: "独立开发者新三件套", file: "mail/dex-362-2026-09-01.md",
+      title: "独立开发者新三件套", cover: "https://images.quaily.com/Xz7fV325Vl9CEwsuLzj3QPjnO_b9aaI_X0JlNTyCv7A/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/j2oh5485.webp", file: "mail/dex-362-2026-09-01.md",
       lead: "独立开发者的「新三件套」从笔记、记账、todo 变成了录屏、AI 套壳和终端。Vercel 开源 vgpu（WebGPU shader 工具链），Mac 上冒出一批本地录屏/截图工具。",
       points: ["录屏截图上位", "WebGPU 动效", "个人开发工具化"]
     },
     {
       id: "dex-363", newsletter: "DEX 周刊", no: "#363", date: "2026-09-08",
-      title: "Readmate", file: "mail/dex-363-2026-09-08.md",
+      title: "Readmate", cover: "https://images.quaily.com/TzyBynAB6rNO1tnPXlnViBmN4pRBwEQpQi3ospCPox0/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/ql4h3orm.webp", file: "mail/dex-363-2026-09-08.md",
       lead: "资源侧 Orbkit 给 AI agent 的状态展示提供 WebGL shader orb，bloub 复刻 Grok Bot 的 logo 动画并可导出 PNG/GIF；产品侧 Mac 本地沟通工具 Comms 把反馈整理成结构化简报交给 agent。",
       points: ["agent 状态可视", "Grok Bot 复刻", "Mac 沟通工具"]
     },
     {
       id: "dex-364", newsletter: "DEX 周刊", no: "#364", date: "2026-09-16",
-      title: "Sketch 团队的新产品", file: "mail/dex-364-2026-09-16.md",
+      title: "Sketch 团队的新产品", cover: "https://images.quaily.com/ocMAvc225SeQ07_-cSp2Cj02j_sTJN07hhuFrbEId7g/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/qr3h27y9.webp", file: "mail/dex-364-2026-09-16.md",
       lead: "Sketch 创始人带来的 Elyx 公开：可读、适合 AI 处理的 .elyx 设计语言 + 原生跨平台编辑器 + CLI 与 agent 技能。资源侧 Sky — Solaris 是可编程的天空与太阳光照组件。",
       points: ["设计即代码", ".elyx 格式", "shader 平台"]
     },
     {
       id: "dex-365", newsletter: "DEX 周刊", no: "#365", date: "2026-09-28",
-      title: "Personal Agent", file: "mail/dex-365-2026-09-28.md",
+      title: "Personal Agent", cover: "https://images.quaily.com/p_-og_g-7ONxyoY0ANFaP3YCRNPwoTbytQ0KUFBfe_E/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/qm9ho2po.webp", file: "mail/dex-365-2026-09-28.md",
       lead: "主线是个人 agent：Opus 5.5 做动效视频很强，Compositor、Powermove 这类可接 agent 的创作工具冒出来。资源侧 Spectrum UI 是给 AI 深度优化过的动画组件库，可通过 MCP 接入 Cursor。",
       points: ["个人 agent", "动态图形工具", "组件库接 MCP"]
     },
     {
       id: "dex-366", newsletter: "DEX 周刊", no: "#366", date: "2026-10-09",
-      title: "个人 agent、云端电脑、AI 电脑", file: "mail/dex-366-2026-10-09.md",
+      title: "个人 agent、云端电脑、AI 电脑", cover: "https://images.quaily.com/jw7GIZ6rDL7AGmHjt-X2awfGpGZp2tLhXrmSgm9pU6A/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/j2oh564e.webp", file: "mail/dex-366-2026-10-09.md",
       lead: "个人 agent、云端电脑、AI 电脑三条线：AirBuild 在云端开发 iOS，magpie 用 Go 编译出完整网关。字体端有免费的 Timeless Type Family 与 Paper Mono 1.0。",
       points: ["云端电脑", "个人 agent", "字体与排版"]
     },
     {
       id: "dex-367", newsletter: "DEX 周刊", no: "#367", date: "2026-10-14",
-      title: "压缩和解压缩", file: "mail/dex-367-2026-10-14.md",
+      title: "压缩和解压缩", cover: "https://images.quaily.com/eyj6WFbuHJDHpB4YDz9Ad10ae_znNd0q-ZX55mIdZsw/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/103hroyw.webp", file: "mail/dex-367-2026-10-14.md",
       lead: "作者感叹人与人的交流正变成压缩和解压缩。资源侧 Anatomy 用一句话生成可转动的等距立体机器装置图，Design systems for agents 让 agent 一句话生成整套设计系统。",
       points: ["skill 生态", "agent 设计系统", "项目变画布"]
     },
     {
       id: "dex-368", newsletter: "DEX 周刊", no: "#368", date: "2026-10-20",
-      title: "Unscroll", file: "mail/dex-368-2026-10-20.md",
+      title: "Unscroll", cover: "https://images.quaily.com/1SLlSaTXNAzcvSkp-WZwfPxvNhhJI-UDE9rdxNuRxng/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/jxgho7gz.webp", file: "mail/dex-368-2026-10-20.md",
       lead: "设计软件与设计圈的边界在融化：Figma 画布支持 markdown，一个 Claude Desktop 足以做出精美产品。人们要的不是更专业的软件，而是更划算的 token 套餐；Vibe Coding 平民化，开源共建却在变冷。",
       points: ["工具即 token 套餐", "设计软件边界消失", "开源协作退潮"]
     },
     {
       id: "dex-369", newsletter: "DEX 周刊", no: "#369", date: "2026-10-28",
-      title: "Wonder 2.0", file: "mail/dex-369-2026-10-28.md",
+      title: "Wonder 2.0", cover: "https://images.quaily.com/UBQ-9on6aSEbv8OsK4u3HA67HE83x0E-mTbu_iQZKCA/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/jynhmd03.webp", file: "mail/dex-369-2026-10-28.md",
       lead: "Wonder 彻底改造成 agent 工具：可导入代码仓库、可自带模型、免费额度多。同期 Arc 宣布 2026-12-22 关停，Notion 大更新翻车，Claude Duet 开始测试。",
       points: ["设计工具 agent 化", "Arc 落幕", "skill 生态成型"]
     },
     {
       id: "dex-370", newsletter: "DEX 周刊", no: "#370", date: "2026-11-04",
-      title: "Rewind Echo", file: "mail/dex-370-2026-11-04.md",
+      title: "Rewind Echo", cover: "https://images.quaily.com/mWQX-C0Q9XboSd-pD0ESmbJHo_f8kEbH4NQIusdmWwk/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/j2oh50op.webp", file: "mail/dex-370-2026-11-04.md",
       lead: "《The Interface Is Disappearing》：重心从屏幕转向行为、权限与交接，新 UX 三步是意图 → 行动 → 结果。工具上，Doop、desigma 在开源方向对标 Paper 与 Figma。",
       points: ["界面在消失", "开源设计工具", "agent skill 当产品设计"]
     },
     {
       id: "dex-371", newsletter: "DEX 周刊", no: "#371", date: "2026-11-10",
-      title: "Mainframe 也要做设计软件了", file: "mail/dex-371-2026-11-10.md",
+      title: "Mainframe 也要做设计软件了", cover: "https://images.quaily.com/_VV10SzDgcXQizKauzIYpArnwgcUBpfqYFF5Up556MQ/rs:fill:868:536:1:0/f:webp/dpr:2/plain/https://static.quaily.com/media/14yh8gm5.webp", file: "mail/dex-371-2026-11-10.md",
       lead: "设计工具形态定为「agent + rich canvas」：Paper 能直接编辑 HTML/CSS，Mainframe、Weavo 长在真实画布上，F13 直接出可编辑 SVG。",
       points: ["agent + rich canvas", "自然语言直出矢量", "个人软件"]
     },
