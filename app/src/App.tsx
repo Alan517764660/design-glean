@@ -442,6 +442,23 @@ function V3Archive({ q, onOpenIssue }: { q: string; onOpenIssue: (id: string) =>
   );
 }
 
+function V3Others({ q, onOpenIssue }: { q: string; onOpenIssue: (id: string) => void }) {
+  const names = Array.from(new Set(otherIssues().map((i) => i.newsletter)));
+  return <section className="v3-page"><div className="v3-page-intro"><p className="v3-kicker">OTHER NEWSLETTERS</p><h1>你关注的刊物，集中在这里</h1><p>先选刊物，再按期浏览。DEX 之外的设计周刊只保留最值得看的核心内容。</p></div><div className="v3-newsletter-list">{names.map((name) => { const list = otherIssues().filter((i) => i.newsletter === name && (!q || (i.title + " " + i.lead).toLowerCase().includes(q.toLowerCase()))); if (!list.length) return null; const latest = list[0]; return <section key={name} className="v3-newsletter"><div className="v3-newsletter-head"><div><p className="v3-kicker">NEWSLETTER</p><h2>{name}</h2><p>{NEWSLETTER_NOTE[name]}</p></div><span>{list.length} 期</span></div><button className="v3-newsletter-row" onClick={() => onOpenIssue(latest.id)}><span><strong>{latest.title}</strong><em>{latest.date} · {latest.lead}</em></span><ArrowUpRight className="size-4" /></button>{list.length > 1 && <details className="v3-more"><summary>展开其余 {list.length - 1} 期</summary><div>{list.slice(1).map((i) => <button key={i.id} className="v3-newsletter-row" onClick={() => onOpenIssue(i.id)}><span><strong>{i.title}</strong><em>{i.date} · {i.lead}</em></span><ArrowUpRight className="size-4" /></button>)}</div></details>}</section>; })}</div></section>;
+}
+
+function V3Articles({ q, source, onSource }: { q: string; source: string; onSource: (source: string) => void }) {
+  const sourceGroup = (src: string) => issueLabel(src);
+  const list = DATA.articles.filter((a) => source === "全部" || sourceGroup(a.src) === source).filter((a) => !q || (a.title + " " + a.by + " " + a.point).toLowerCase().includes(q.toLowerCase())).sort((a, b) => Number(isDex(b.src)) - Number(isDex(a.src)));
+  const sources = ["全部", ...Array.from(new Set(DATA.articles.map((a) => sourceGroup(a.src))))];
+  return <section className="v3-page"><div className="v3-page-intro"><p className="v3-kicker">READING LIST</p><h1>值得读的文章与观点</h1><p>先看标题和观点预览，再决定是否打开原文；来源和期号始终可追溯。</p></div><div className="v3-source-nav">{sources.map((s) => <button key={s} className={source === s ? "active" : ""} onClick={() => onSource(s)}>{s}</button>)}</div><div className="v3-reading-list">{list.map((a) => a.url ? <a key={a.title} href={a.url} target="_blank" rel="noopener noreferrer" className="v3-reading-row"><span><strong>{a.title}</strong><em>{a.point}</em><small>{a.by ? a.by + " · " : ""}{sourceGroup(a.src)}</small></span><ArrowUpRight className="size-4" /></a> : <div key={a.title} className="v3-reading-row"><span><strong>{a.title}</strong><em>{a.point}</em><small>{a.by ? a.by + " · " : ""}{sourceGroup(a.src)} · 暂无原文链接</small></span><span className="v3-no-link">—</span></div>)}</div>{!list.length && <div className="v3-empty">没有匹配的文章。</div>}</section>;
+}
+
+function V3Monthly({ q }: { q: string }) {
+  const list = DATA.monthly.slice().sort((a, b) => b.month.localeCompare(a.month)).filter((m) => !q || (m.title + " " + m.summary + " " + m.highlights.join(" ")).toLowerCase().includes(q.toLowerCase()));
+  return <section className="v3-page"><div className="v3-page-intro"><p className="v3-kicker">MONTHLY REVIEW</p><h1>用一个月，读懂设计变化</h1><p>把多期 DEX 的主线合并成一段判断，再回到具体期数和工具。</p></div><div className="v3-month-list">{list.map((m) => { const [y, mo] = m.month.split("-"); return <article key={m.month} className="v3-month"><p className="v3-month-date">{y} 年 {Number(mo)} 月</p><h2>{m.title}</h2><p className="v3-month-summary">{m.summary}</p><h3>本月重点</h3><ol>{m.highlights.map((h, i) => <li key={h}><span>{String(i + 1).padStart(2, "0")}</span>{h}</li>)}</ol></article>; })}</div>{!list.length && <div className="v3-empty">没有匹配的月报。</div>}</section>;
+}
+
 function FilterGroups({
   tags,
   cats,
@@ -1108,7 +1125,8 @@ export default function App() {
         )}
 
         {/* ── 其他周刊 ── */}
-        {view === "others" && (
+        {view === "others" && <V3Others q={q} onOpenIssue={openIssue} />}
+        {false && view === "others" && (
           <section className="pt-8">
             <SectionHead
               eyebrow="Secondary"
@@ -1347,7 +1365,8 @@ export default function App() {
         )}
 
         {/* ── 文章观点 ── */}
-        {view === "articles" && (
+        {view === "articles" && <V3Articles q={q} source={srcSel} onSource={(source) => nav({ src: source })} />}
+        {false && view === "articles" && (
           <section className="pt-8">
             <SectionHead
               eyebrow="Reading"
@@ -1395,7 +1414,8 @@ export default function App() {
         )}
 
         {/* ── 月报 ── */}
-        {view === "monthly" && (
+        {view === "monthly" && <V3Monthly q={q} />}
+        {false && view === "monthly" && (
           <section className="pt-8">
             <SectionHead
               eyebrow="Monthly"
@@ -1640,7 +1660,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
         exit={{ opacity: 0, y: 10, scale: 0.99 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl rounded-2xl border bg-white p-6 shadow-[0_30px_80px_-30px_rgba(15,23,42,.45)] outline-none md:p-8"
+        className="v3-issue-sheet relative w-full max-w-3xl bg-white p-6 shadow-[0_30px_80px_-30px_rgba(15,23,42,.45)] outline-none md:p-8"
       >
         <button
           ref={closeRef}
@@ -1651,7 +1671,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
           <X className="size-[18px]" />
         </button>
 
-        <div className="mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+        <div className="v3-issue-meta mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
           <Pill tone={issue.newsletter === "DEX 周刊" ? "dex" : "default"}>
             {issue.newsletter} {issue.no}
           </Pill>
@@ -1660,7 +1680,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
         <h2 id={titleId} className="pr-12 text-[24px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ds-ink)]">
           {issue.title}
         </h2>
-        <p className="mt-3 text-[14px] leading-[1.85] text-[var(--ds-body)]">{issue.lead}</p>
+        <p className="v3-issue-lead mt-3 text-[14px] leading-[1.85] text-[var(--ds-body)]">{issue.lead}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {issue.points.map((p) => (
             <Pill key={p}>{p}</Pill>
@@ -1714,7 +1734,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
                             rel="noopener noreferrer"
                             aria-label={`打开 ${t.name}（新窗口）`}
                             style={{ borderLeftColor: st.dot }}
-                            className={cn(cls, "hover:bg-[#eef2ff]")}
+                            className={cn(cls, "v3-issue-resource hover:bg-[#eef2ff]")}
                           >
                             {inner}
                           </a>
@@ -1723,7 +1743,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
                             key={t.name}
                             aria-description="该工具暂无外链"
                             style={{ borderLeftColor: st.dot }}
-                            className={cn(cls, "cursor-default")}
+                            className={cn(cls, "v3-issue-resource cursor-default")}
                           >
                             {inner}
                           </div>
@@ -1771,12 +1791,12 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`打开《${a.title}》（新窗口）`}
-                    className={cn(cls, "hover:bg-[#eef2ff]")}
+                    className={cn(cls, "v3-issue-resource hover:bg-[#eef2ff]")}
                   >
                     {inner}
                   </a>
                 ) : (
-                  <div key={a.title} aria-description="该文章暂无外链" className={cn(cls, "cursor-default")}>
+                  <div key={a.title} aria-description="该文章暂无外链" className={cn(cls, "v3-issue-resource cursor-default")}>
                     {inner}
                   </div>
                 );
@@ -1786,7 +1806,7 @@ function IssueSheet({ id, onClose }: { id: string; onClose: () => void }) {
           </>
         )}
 
-        <div className="mt-8 flex items-center justify-between gap-3 border-t pt-4">
+        <div className="v3-issue-source mt-8 flex items-center justify-between gap-3 border-t pt-4">
           <a
             href={`../${issue.file}`}
             target="_blank"
