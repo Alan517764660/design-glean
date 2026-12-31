@@ -281,7 +281,7 @@ function ToolCard({ t }: { t: Tool }) {
     return (
       <div
         aria-description="该工具暂无外链"
-        className={cn(shell, "cursor-default border border-[var(--border)] bg-white")}
+        className={cn(shell, "cursor-default bg-[var(--ds-paper)]")}
       >
         {body}
       </div>
@@ -338,7 +338,7 @@ function ArticleCard({ a }: { a: Article }) {
 
   if (!a.url)
     return (
-      <div aria-description="该文章暂无外链" className={cn(shell, "cursor-default border bg-white")}>
+      <div aria-description="该文章暂无外链" className={cn(shell, "cursor-default bg-[var(--ds-paper)]")}>
         {body}
       </div>
     );
@@ -910,7 +910,7 @@ export default function App() {
                 }
               />
 
-              <div className="relative overflow-hidden rounded-2xl border bg-white">
+              <div className="relative overflow-hidden rounded-2xl bg-white">
                 <BorderBeam size={240} duration={9} colorFrom={DEX_ACCENT} colorTo={SKY} />
                 <div className="grid gap-8 p-6 md:grid-cols-[1.35fr_1fr] md:p-8">
                   <div>
@@ -1002,7 +1002,7 @@ export default function App() {
                     <BlurFade key={i.id} delay={idx * 0.05} inView>
                       <div className="h-full">
                         <MagicCard
-                          className="card-hover h-full rounded-2xl border bg-white"
+                          className="card-hover h-full rounded-2xl bg-[var(--ds-paper)]"
                           gradientColor="#e8edff"
                           gradientOpacity={0.9}
                           gradientSize={260}
@@ -1043,7 +1043,7 @@ export default function App() {
             </section>
 
             {/* 工具跑马灯 */}
-            <section className="mt-12 overflow-hidden rounded-2xl border bg-[var(--ds-paper)] py-5">
+            <section className="mt-12 overflow-hidden rounded-2xl bg-[var(--ds-paper)] py-5">
               <p className="mb-3 px-6 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-faint-strong)]">
                 DEX 收录的部分工具
               </p>
@@ -1112,7 +1112,7 @@ export default function App() {
                           key={i.id}
                           onClick={() => openIssue(i.id)}
                           aria-label={`查看 ${i.newsletter} ${i.no}：${i.title}`}
-                          className="card-hover rounded-xl border bg-white p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-blue)]/45"
+                          className="card-hover rounded-xl bg-[var(--ds-paper)] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-blue)]/45"
                         >
                           <div className="mb-2 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
                             {i.no !== i.date.slice(5) && <Pill>{i.no}</Pill>}
@@ -1312,7 +1312,7 @@ export default function App() {
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-dashed py-16 text-center">
+                  <div className="rounded-2xl bg-[var(--ds-paper)] py-16 text-center">
                     <p className="text-[13px] text-[var(--muted-foreground)]">没有同时满足这些条件的工具。</p>
                     <button onClick={resetFilters} className="mt-2 text-[13px] text-[var(--ds-blue)] hover:underline">
                       清空筛选
@@ -1414,8 +1414,8 @@ export default function App() {
                           {inner}
                         </div>
                       ) : (
-                        <div className="static-gradient-border rounded-2xl p-px">
-                          <div className="rounded-[15px] bg-white p-6 md:p-7">{inner}</div>
+                        <div className="rounded-2xl bg-[var(--ds-paper)]">
+                          <div className="rounded-2xl bg-[var(--ds-paper)] p-6 md:p-7">{inner}</div>
                         </div>
                       )}
                     </BlurFade>

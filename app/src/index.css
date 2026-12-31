@@ -25,13 +25,13 @@
 
 :root {
   --radius: 0.75rem;
-  --background: #ffffff;
-  --foreground: #0f0f0f;
+  --background: #f5f6f8;
+  --foreground: #20242c;
   --card: #ffffff;
-  --card-foreground: #0f0f0f;
-  --muted: #f6f7f9;
-  --muted-foreground: #5c6470;
-  --border: #e7e9ef;
+  --card-foreground: #20242c;
+  --muted: #f1f4f8;
+  --muted-foreground: #586174;
+  --border: transparent;
   --primary: #4d6bfe;
   --primary-foreground: #ffffff;
   --secondary: #eef1ff;
@@ -39,9 +39,9 @@
   --accent: #73a3d2;
   --accent-foreground: #0f0f0f;
   --ring: #4d6bfe;
-  --ds-ink: #0b1220;
-  --ds-body: #3f4756;
-  --ds-faint-strong: #7b8595;
+  --ds-ink: #20242c;
+  --ds-body: #374151;
+  --ds-faint-strong: #8b95a7;
   --ds-blue: #4d6bfe;
   --ds-sky: #73a3d2;
   --ds-paper: #f9fafb;
@@ -96,13 +96,11 @@ body {
 }
 
 .card-hover {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease,
-    border-color 0.28s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease;
 }
 .card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 34px -14px rgba(15, 23, 42, 0.18);
-  border-color: #cfd8f7;
+  box-shadow: 0 12px 34px -14px rgba(15, 23, 42, 0.12);
 }
 
 @keyframes ds-marquee {
